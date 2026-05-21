@@ -35,9 +35,21 @@ export const links = [
 
 export const experiencesData = [
   {
+    title: "Senior Fullstack Engineer",
+    location: "@Ebra",
+    companySite: "https://www.linkedin.com/company/ebra-ai",
+    description: [
+      "Building and maintaining a money collection application that leverages AI agents to automate debtor outreach and debt collection workflows.",
+      "Developing full-stack features using Next.js, tRPC, Drizzle ORM, and Express.js with SQL and Alloy DB for data persistence.",
+      "Integrating AI-powered voice agents for automated debtor communication, improving collection rates and operational efficiency.",
+    ],
+    icon: React.createElement(LuGraduationCap),
+    date: "Nov 2025 - present",
+  },
+  {
     title: "Senior Software Engineer",
     location: "@Barakah, Saudi",
-    companySite:"https://www.linkedin.com/company/barakahapp/mycompany/",
+    companySite: "https://www.linkedin.com/company/barakahapp/mycompany/",
     description: [
       'Leading the development and maintenance of innovative mobile applications using React Native and Expo.',
       'Ensured seamless functionality and performance of a released version of an e-commerce mobile app.',
@@ -49,7 +61,7 @@ export const experiencesData = [
   {
     title: "Frontend & Mobile Apps Software Engineer",
     location: "@FinFlx, Dubai",
-    companySite:"https://www.linkedin.com/company/finflx/posts/?feedView=all",
+    companySite: "https://www.linkedin.com/company/finflx/posts/?feedView=all",
     description: [
       `Developed and published a React-native app that has been downloaded over 1000 times, allowing employees to manage their gratuity and create savings and investment accounts.`,
       `Maintained a released version of a dashboard built with NextJs that helps companies to manage their employee's gratuity and other HR features.`,
@@ -61,7 +73,7 @@ export const experiencesData = [
   {
     title: "Frontend Developer | Mobile Apps Developer",
     location: "@Valoro, Cairo",
-    companySite:"https://www.linkedin.com/company/valoro-xyz/posts/?feedView=all",
+    companySite: "https://www.linkedin.com/company/valoro-xyz/posts/?feedView=all",
     description: [
       `Managed full-cycle design tasks, handling all phases from conception to completion while maintaining guidelines throughout.`,
       `Utilized React, React-native, NextJs, TypeScript, and JavaScript to develop new applications.`,
@@ -74,7 +86,7 @@ export const experiencesData = [
   {
     title: "Frontend Developer",
     location: "@WinFi, Cairo",
-    companySite:"https://www.linkedin.com/company/winfi/posts/?feedView=all",
+    companySite: "https://www.linkedin.com/company/winfi/posts/?feedView=all",
     description: [
       `Provided a front-end web application using React, TypeScript, React Query, and other editing software.`,
       `Reviewed and tested customer-facing prototypes before deployment, applying best practice diagnostic techniques to verify usability and accessibility.`,
