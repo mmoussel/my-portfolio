@@ -7,15 +7,20 @@ import { useSectionInView } from "@/lib/hooks";
 import { sendEmail } from "@/actions/sendEmail";
 import SubmitBtn from "./submit-btn";
 import toast from "react-hot-toast";
+import { fadeInUp } from "@/lib/animations";
 
 export default function Contact() {
   const { ref } = useSectionInView("Contact");
 
   return (
-    <div
+    <motion.div
       id="contact"
       ref={ref}
-      className="wow bounceInLeft mb-20 sm:mb-28 w-[min(100%,38rem)] text-center"
+      className="mb-20 sm:mb-28 w-[min(100%,38rem)] text-center"
+      variants={fadeInUp}
+      initial="initial"
+      whileInView="animate"
+      viewport={{ once: true }}
     >
       <SectionHeading>Contact me</SectionHeading>
 
@@ -57,6 +62,6 @@ export default function Contact() {
         />
         <SubmitBtn />
       </form>
-    </div>
+    </motion.div>
   );
 }
