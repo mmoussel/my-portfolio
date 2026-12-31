@@ -14,13 +14,13 @@ export default function Contact() {
   const { ref } = useSectionInView("Contact", 0.75);
 
   return (
-    <section id="contact" ref={ref} className="max-w-[42rem] scroll-mt-28">
+    <section id="contact" ref={ref} className="max-w-[42rem] scroll-mt-20 sm:scroll-mt-28">
       <SectionHeading>Contact me</SectionHeading>
 
-      <p className="-mt-2 text-lg sm:-mt-6">
+      <p className="text-lg sm:-mt-6">
         Please contact me directly at{" "}
         <a
-          className="font-medium text-accent underline underline-offset-4"
+          className="tap-area font-medium text-accent underline underline-offset-4"
           href="mailto:moussel2011@gmail.com"
         >
           moussel2011@gmail.com
@@ -29,7 +29,7 @@ export default function Contact() {
       </p>
 
       <form
-        className="mt-10 flex flex-col gap-5 font-semibold"
+        className="mt-8 flex sm:mt-10 flex-col gap-5 font-semibold"
         action={async (formData) => {
           const { error } = await sendEmail(formData);
 
@@ -48,6 +48,8 @@ export default function Contact() {
             name="senderEmail"
             type="email"
             autoComplete="email"
+            autoCapitalize="none"
+            enterKeyHint="next"
             required
             maxLength={500}
           />
@@ -55,7 +57,7 @@ export default function Contact() {
         <label>
           Your message
           <textarea
-            className={`${fieldClass} block h-52`}
+            className={`${fieldClass} block h-40 sm:h-52`}
             name="message"
             required
             maxLength={5000}

@@ -25,7 +25,7 @@ const headline: TypeSegment[] = [
 ];
 
 const pressable =
-  "motion-safe:active:scale-[0.97] motion-reduce:active:opacity-80 transition duration-[160ms] ease-out-quint";
+  "control motion-safe:active:scale-[0.97] motion-reduce:active:opacity-80 transition duration-[160ms] ease-out-quint";
 const secondary = `${pressable} flex h-14 items-center justify-center rounded-full border border-line bg-surface hover:border-muted`;
 
 export default function Intro() {
@@ -36,7 +36,7 @@ export default function Intro() {
     <motion.section
       ref={ref}
       id="home"
-      className="grid scroll-mt-[100rem] items-center gap-8 pt-28 lg:min-h-screen lg:grid-cols-2 lg:pt-20"
+      className="grid scroll-mt-[100rem] items-center gap-8 pt-24 sm:pt-28 lg:min-h-screen lg:grid-cols-2 lg:pt-20"
       variants={introContainer}
       initial="initial"
       animate="animate"
@@ -68,12 +68,12 @@ export default function Intro() {
         </h1>
 
         <motion.div
-          className="mt-9 flex flex-wrap items-center gap-3 text-lg font-semibold"
+          className="mt-7 flex flex-wrap items-center gap-2 text-base font-semibold sm:mt-9 sm:gap-3 sm:text-lg"
           variants={fadeInUp}
         >
           <Link
             href="#contact"
-            className={`${pressable} group flex h-14 items-center gap-2 rounded-full bg-accent px-7 text-on-accent hover:bg-accent-strong`}
+            className={`${pressable} group flex h-14 w-full items-center justify-center gap-2 rounded-full bg-accent px-7 text-on-accent sm:w-auto hover:bg-accent-strong`}
             onClick={() => {
               setActiveSection("Contact");
               setTimeOfLastClick(Date.now());
@@ -84,7 +84,7 @@ export default function Intro() {
           </Link>
 
           <a
-            className={`${secondary} group gap-2 px-7`}
+            className={`${secondary} group flex-1 gap-2 whitespace-nowrap px-2 sm:flex-none sm:px-7`}
             href="/Mustafa-Elmoussel.pdf"
             download
           >
@@ -118,7 +118,7 @@ export default function Intro() {
       <div
         data-stage
         aria-hidden="true"
-        className="mt-6 aspect-[10/9] w-full lg:mt-0 lg:aspect-square xl:w-[115%]"
+        className="mt-4 aspect-[10/9] w-full sm:mt-16 lg:mt-0 lg:aspect-square xl:w-[115%]"
       />
     </motion.section>
   );

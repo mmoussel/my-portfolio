@@ -28,7 +28,7 @@ export default function About() {
   const { ref } = useSectionInView("About");
 
   return (
-    <section ref={ref} id="about" className="scroll-mt-28">
+    <section ref={ref} id="about" className="scroll-mt-20 sm:scroll-mt-28">
       <SectionHeading>
         <Typewriter segments={heading} speed={24} />
       </SectionHeading>

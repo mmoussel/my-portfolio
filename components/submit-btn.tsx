@@ -9,7 +9,7 @@ export default function SubmitBtn() {
   return (
     <button
       type="submit"
-      className="group relative flex items-center justify-center h-[3rem] w-[10rem] bg-accent text-on-accent font-semibold rounded-full enabled:hover:bg-accent-strong motion-safe:enabled:active:scale-[0.97] motion-reduce:active:opacity-80 transition duration-[160ms] ease-out-quint disabled:opacity-70"
+      className="control group relative flex h-14 w-full items-center justify-center sm:h-[3rem] sm:w-[10rem] bg-accent text-on-accent font-semibold rounded-full enabled:hover:bg-accent-strong motion-safe:enabled:active:scale-[0.97] motion-reduce:active:opacity-80 transition duration-[160ms] ease-out-quint disabled:opacity-70"
       disabled={pending}
     >
       <span

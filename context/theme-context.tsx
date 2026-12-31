@@ -39,6 +39,13 @@ export default function ThemeContextProvider({
     }
   }, []);
 
+  // The browser bar follows the header, which uses the surface color.
+  useEffect(() => {
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", theme === "dark" ? "#172b22" : "#ffffff");
+  }, [theme]);
+
   return (
     <ThemeContext.Provider
       value={{

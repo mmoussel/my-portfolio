@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { links } from "@/lib/data";
 import Link from "next/link";
@@ -15,32 +15,53 @@ import {
 export default function Header() {
   const { activeSection, setActiveSection, setTimeOfLastClick } =
     useActiveSectionContext();
+  const listRef = useRef<HTMLUListElement>(null);
+
+  // On phones the links scroll sideways, so keep the active one in view.
+  useEffect(() => {
+    const list = listRef.current;
+    const item = list?.querySelector("[aria-current]")?.closest("li");
+    if (!list || !item) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    list.scrollTo({
+      left: item.offsetLeft - (list.clientWidth - item.offsetWidth) / 2,
+      behavior: reduced.matches ? "auto" : "smooth",
+    });
+  }, [activeSection]);
 
   return (
     <header className="z-[999] relative">
       <motion.div
-        className="fixed top-0 left-1/2 h-[4.5rem] w-full rounded-none border-b border-line bg-surface/95 backdrop-blur-md sm:border sm:top-6 sm:h-[3.25rem] sm:w-[36rem] sm:rounded-full"
+        className="fixed top-0 left-1/2 h-[calc(3.5rem+env(safe-area-inset-top))] w-full rounded-none border-b border-line bg-surface/95 backdrop-blur-md sm:border sm:top-6 sm:h-[3.25rem] sm:w-[36rem] sm:rounded-full"
         initial={{ y: -20, x: "-50%", opacity: 0 }}
         animate={{ y: 0, x: "-50%", opacity: 1 }}
         transition={baseTransition}
       ></motion.div>
 
-      <nav aria-label="Main" className="flex fixed top-[0.15rem] left-1/2 h-12 -translate-x-1/2 py-2 sm:top-[1.7rem] sm:h-[initial] sm:py-0">
+      {/* layoutRoot and layoutScroll keep the active pill in place while the page
+          or the row scrolls. */}
+      <motion.nav
+        layoutRoot
+        aria-label="Main"
+        className="fixed left-0 right-14 top-[env(safe-area-inset-top)] flex h-14 sm:left-1/2 sm:right-auto sm:top-[1.7rem] sm:h-[initial] sm:-translate-x-1/2"
+      >
         <motion.ul
-          className="flex w-[22rem] flex-wrap items-center justify-center gap-y-1 text-[0.9rem] font-medium text-muted sm:w-[initial] sm:flex-nowrap sm:gap-5"
+          ref={listRef}
+          layoutScroll
+          className="nav-strip relative flex w-full items-center pl-2 pr-8 text-[0.9rem] font-medium text-muted sm:w-[initial] sm:gap-5 sm:px-0"
           variants={staggerContainer}
           initial="initial"
           animate="animate"
         >
           {links.map((link) => (
             <motion.li
-              className="h-3/4 flex items-center justify-center relative"
+              className="flex shrink-0 items-center justify-center relative"
               key={link.hash}
               variants={staggerItemDown}
             >
               <Link
                 className={clsx(
-                  "flex w-full items-center justify-center px-3 py-3 hover:text-ink transition-colors rounded-full",
+                  "control flex h-12 w-full items-center justify-center px-3 hover:text-ink active:text-ink sm:h-auto sm:py-3 transition-colors rounded-full",
                   {
                     "text-ink":
                       activeSection === link.name,
@@ -57,7 +78,7 @@ export default function Header() {
 
                 {link.name === activeSection && (
                   <motion.span
-                    className="bg-accent/[0.12] rounded-full absolute inset-0 -z-10"
+                    className="bg-accent/[0.12] rounded-full absolute inset-x-0 inset-y-1.5 -z-10 sm:inset-y-0"
                     layoutId="activeSection"
                     transition={{
                       type: "spring",
@@ -70,7 +91,7 @@ export default function Header() {
             </motion.li>
           ))}
         </motion.ul>
-      </nav>
+      </motion.nav>
     </header>
   );
 }
