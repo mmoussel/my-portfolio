@@ -13,3 +13,17 @@ html.dark {
 .borderBlack {
   @apply border border-black/10;
 }
+
+/* The timeline library slides cards 100px; its selectors need !important to override. */
+@media (prefers-reduced-motion: reduce) {
+  .vertical-timeline--animate .vertical-timeline-element-icon.bounce-in,
+  .vertical-timeline--animate .vertical-timeline-element-content.bounce-in {
+    animation: timeline-fade 0.2s ease !important;
+  }
+}
+
+@keyframes timeline-fade {
+  from {
+    opacity: 0;
+  }
+}

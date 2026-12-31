@@ -5,7 +5,7 @@ import SectionHeading from "./section-heading";
 import { skillsData } from "@/lib/data";
 import { useSectionInView } from "@/lib/hooks";
 import { motion } from "framer-motion";
-import { staggerContainer, staggerItem } from "@/lib/animations";
+import { denseStaggerContainer, staggerItem } from "@/lib/animations";
 
 export default function Skills() {
   const { ref } = useSectionInView("Skills");
@@ -19,7 +19,7 @@ export default function Skills() {
       <SectionHeading>My skills</SectionHeading>
       <motion.ul
         className="flex flex-wrap justify-center gap-2 text-lg text-gray-800"
-        variants={staggerContainer}
+        variants={denseStaggerContainer}
         initial="initial"
         whileInView="animate"
         viewport={{ once: true }}

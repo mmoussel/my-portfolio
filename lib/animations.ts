@@ -2,7 +2,7 @@ import { Variants } from "framer-motion";
 
 export const baseTransition = {
   duration: 0.5,
-  ease: [0.25, 0.46, 0.45, 0.94] as [number, number, number, number],
+  ease: [0.23, 1, 0.32, 1] as [number, number, number, number],
 };
 
 export const fadeInUp: Variants = {
@@ -37,6 +37,21 @@ export const staggerContainer: Variants = {
   initial: {},
   animate: {
     transition: { staggerChildren: 0.06, delayChildren: 0.1 },
+  },
+};
+
+// For long lists, where staggerContainer would keep the last items waiting.
+export const denseStaggerContainer: Variants = {
+  initial: {},
+  animate: {
+    transition: { staggerChildren: 0.03 },
+  },
+};
+
+export const introContainer: Variants = {
+  initial: {},
+  animate: {
+    transition: { staggerChildren: 0.08 },
   },
 };
 
