@@ -2,48 +2,39 @@
 
 import React from "react";
 import SectionHeading from "./section-heading";
-import { motion } from "framer-motion";
+import Typewriter, { type TypeSegment } from "./typewriter";
 import { useSectionInView } from "@/lib/hooks";
-import { fadeInUp } from "@/lib/animations";
+
+const strong = "font-semibold";
+
+const heading = ["About me"];
+
+const story: TypeSegment[] = [
+  "After graduating with a degree in ",
+  { text: "Accounting and Business Management", className: strong },
+  ", I decided to pursue my passion for programming. I enrolled in a coding bootcamp and learned ",
+  { text: "full-stack web development", className: strong },
+  ". My favorite part of programming is the problem-solving aspect. I love the feeling of finally figuring out a solution to a problem. My core stack is ",
+  { text: "TypeScript, Next.js, React Native and Node.js", className: strong },
+  ". I have 6+ years of experience building fintech and e-commerce products across web, mobile and backend, and I'm currently building an ",
+  { text: "AI-driven debt collection platform", className: strong },
+  ". I am always looking to learn new technologies.",
+  "\n\nWhen I'm not coding, I enjoy playing video games 🎮, watching movies 📺, watching football matches ⚽, and playing it also 💪. I also enjoy ",
+  { text: "reading new books 📚", className: strong },
+  ".",
+];
 
 export default function About() {
   const { ref } = useSectionInView("About");
 
   return (
-    <motion.section
-      ref={ref}
-      className="mb-28 max-w-[45rem] text-center leading-8 sm:mb-40 scroll-mt-28"
-      variants={fadeInUp}
-      initial="initial"
-      whileInView="animate"
-      viewport={{ once: true }}
-      id="about"
-    >
-      <SectionHeading>About me</SectionHeading>
-      <p className="mb-3">
-        After graduating with a degree in{" "}
-        <span className="font-medium">Accounting and Business Management</span>, I decided to pursue my
-        passion for programming. I enrolled in a coding bootcamp and learned{" "}
-        <span className="font-medium">full-stack web development</span>.{" "}
-        <span className="italic">My favorite part of programming</span> is the
-        problem-solving aspect. I love the feeling of finally figuring out a
-        solution to a problem. My core stack is{" "}
-        <span className="font-medium">
-          TypeScript, Next.js, React Native and Node.js
-        </span>
-        . I have 6+ years of experience building fintech and e-commerce products
-        across web, mobile and backend, and I'm currently building an{" "}
-        <span className="font-medium">AI-driven debt collection platform</span>.
-        I am always looking to learn new technologies.
+    <section ref={ref} id="about" className="scroll-mt-28">
+      <SectionHeading>
+        <Typewriter segments={heading} speed={24} />
+      </SectionHeading>
+      <p className="max-w-[42rem] text-lg leading-relaxed sm:text-xl sm:leading-relaxed">
+        <Typewriter segments={story} speed={150} delay={0.4} />
       </p>
-
-      <p>
-        <span className="italic">When I'm not coding</span>, I enjoy playing
-        video games 🎮, watching movies 📺,
-        <br />
-        watching football matches ⚽, and playing it also💪. I also enjoy{" "}
-        <span className="font-medium">reading new books 📚</span>.
-      </p>
-    </motion.section>
+    </section>
   );
 }

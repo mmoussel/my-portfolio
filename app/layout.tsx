@@ -1,14 +1,22 @@
 import Header from "@/components/header";
 import "./globals.css";
-import { Inter } from "next/font/google";
+import { Red_Hat_Display, Red_Hat_Text } from "next/font/google";
 import ActiveSectionContextProvider from "@/context/active-section-context";
+import Background3D from "@/components/background-3d";
 import Footer from "@/components/footer";
 import ThemeSwitch from "@/components/theme-switch";
 import ThemeContextProvider from "@/context/theme-context";
 import MotionProvider from "@/context/motion-provider";
 import { Toaster } from "react-hot-toast";
 
-const inter = Inter({ subsets: ["latin"] });
+const display = Red_Hat_Display({
+  subsets: ["latin"],
+  variable: "--font-display",
+});
+const text = Red_Hat_Text({ subsets: ["latin"] });
+
+// Light is the default. Only a saved choice turns dark on, before first paint.
+const themeScript = `try{if(localStorage.getItem("theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}`;
 
 export const metadata = {
   title: "Mustafa | Personal Portfolio",
@@ -21,8 +29,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="motion-safe:!scroll-smooth">
+    <html
+      lang="en"
+      className={`${display.variable} motion-safe:!scroll-smooth`}
+      suppressHydrationWarning
+    >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <link
           rel="apple-touch-icon"
           sizes="180x180"
@@ -43,11 +56,8 @@ export default function RootLayout({
         <link rel="manifest" href="/site.webmanifest" />
       </head>
 
-      <body
-        className={`${inter.className} bg-gray-50 text-gray-950 relative pt-28 sm:pt-36 dark:bg-gray-900 dark:text-gray-50 dark:text-opacity-90`}
-      >
-        <div className="bg-[#74ebd5] absolute top-[6rem] -z-10 right-[11rem] h-[31.25rem] w-[31.25rem] rounded-full blur-[10rem] sm:w-[68.75rem] dark:bg-[#2c3e50]"></div>
-        <div className="bg-[#ACB6E5] absolute top-[-1rem] -z-10 left-[-35rem] h-[31.25rem] w-[50rem] rounded-full blur-[10rem] sm:w-[68.75rem] md:left-[-33rem] lg:left-[-28rem] xl:left-[-15rem] 2xl:left-[-5rem] dark:bg-[#6f0000]"></div>
+      <body className={`${text.className} bg-ground text-ink relative`}>
+        <Background3D />
 
         <ThemeContextProvider>
           <MotionProvider>

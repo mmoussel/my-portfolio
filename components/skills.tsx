@@ -11,29 +11,32 @@ export default function Skills() {
   const { ref } = useSectionInView("Skills");
 
   return (
-    <section
-      id="skills"
-      ref={ref}
-      className="mb-28 max-w-[53rem] scroll-mt-28 text-center sm:mb-40"
-    >
+    <section id="skills" ref={ref} className="scroll-mt-28">
       <SectionHeading>My skills</SectionHeading>
-      <motion.ul
-        className="flex flex-wrap justify-center gap-2 text-lg text-gray-800"
-        variants={denseStaggerContainer}
-        initial="initial"
-        whileInView="animate"
-        viewport={{ once: true }}
-      >
-        {skillsData.map((skill, index) => (
-          <motion.li
-            className="bg-white borderBlack rounded-xl px-5 py-3 dark:bg-white/10 dark:text-white/80"
-            key={index}
-            variants={staggerItem}
-          >
-            {skill}
-          </motion.li>
+      <div className="flex flex-col gap-8 md:gap-6">
+        {skillsData.map(({ group, skills }) => (
+          <div key={group} className="grid gap-3 md:grid-cols-[12rem_1fr]">
+            <h3 className="text-xl font-bold md:pt-1.5">{group}</h3>
+            <motion.ul
+              className="flex flex-wrap gap-2"
+              variants={denseStaggerContainer}
+              initial="initial"
+              whileInView="animate"
+              viewport={{ once: true }}
+            >
+              {skills.map((skill) => (
+                <motion.li
+                  className="rounded-md border border-line bg-surface px-3.5 py-2"
+                  key={skill}
+                  variants={staggerItem}
+                >
+                  {skill}
+                </motion.li>
+              ))}
+            </motion.ul>
+          </div>
         ))}
-      </motion.ul>
+      </div>
     </section>
   );
 }

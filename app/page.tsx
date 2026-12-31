@@ -3,19 +3,23 @@ import Contact from "@/components/contact";
 import Experience from "@/components/experience";
 import Intro from "@/components/intro";
 import Projects from "@/components/projects";
-import SectionDivider from "@/components/section-divider";
 import Skills from "@/components/skills";
 
 export default function Home() {
   return (
-    <main className="flex flex-col items-center px-4">
-      <Intro />
-      <SectionDivider />
-      <About />
-      <Projects />
-      <Skills />
-      <Experience />
-      <Contact />
+    <main className="px-5">
+      {/* data-column: the 3D background reads its edges to find the margins. */}
+      <div
+        data-column
+        className="mx-auto flex max-w-5xl flex-col gap-28 pb-28 sm:gap-40 sm:pb-40"
+      >
+        <Intro />
+        <About />
+        <Projects />
+        <Skills />
+        <Experience />
+        <Contact />
+      </div>
     </main>
   );
 }

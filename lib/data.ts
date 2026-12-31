@@ -1,7 +1,3 @@
-import React from "react";
-import { CgWorkAlt } from "react-icons/cg";
-import { FaReact } from "react-icons/fa";
-import { LuGraduationCap } from "react-icons/lu";
 import ebra from "@/public/ebra.png";
 import barakah from "@/public/barakah.png";
 import sonbol from "@/public/sonbol.png";
@@ -46,7 +42,6 @@ export const experiencesData = [
       "Integrate AI voice agents that automate debtor outreach.",
       "Debug Kubernetes pods and logs for Dockerized services on AWS and GCP.",
     ],
-    icon: React.createElement(LuGraduationCap),
     date: "Nov 2025 – Present",
   },
   {
@@ -58,7 +53,6 @@ export const experiencesData = [
       "Built a fully dynamic, paginated home screen with 15+ section variants.",
       "Used Sentry to find and fix crashes, reaching a 99% crash-free rate, and added Mixpanel analytics.",
     ],
-    icon: React.createElement(LuGraduationCap),
     date: "Sep 2024 – Nov 2025",
   },
   {
@@ -71,7 +65,6 @@ export const experiencesData = [
       "Automated testing and App Store and Google Play releases with CI/CD, plus CodePush updates via App Center.",
       "Maintained the Next.js dashboard companies use to manage employee gratuity and other HR tasks.",
     ],
-    icon: React.createElement(LuGraduationCap),
     date: "Oct 2022 – Sep 2024",
   },
   {
@@ -83,7 +76,6 @@ export const experiencesData = [
       "Developed and integrated main features like Maps, Apple Pay, card payments, Tabby and Tamara, resulting in a 35% increase in mobile sales.",
       "Released the app on the App Store and Google Play.",
     ],
-    icon: React.createElement(LuGraduationCap),
     date: "Jul 2022 – May 2023 (Contract)",
   },
   {
@@ -94,7 +86,6 @@ export const experiencesData = [
       "Built a web app with React, TypeScript and React Query.",
       "Tested customer-facing prototypes for usability and accessibility before release.",
     ],
-    icon: React.createElement(LuGraduationCap),
     date: "Jan 2022 – Jun 2022 (Part-time)",
   },
   {
@@ -106,7 +97,6 @@ export const experiencesData = [
       "Imam, e-learning app: built a React Native app connecting teachers and students, with chat, audio, groups, payments and subscriptions.",
       "Freelance Tool, blockchain job platform: built the client app from concept to launch with React, TypeScript, Firebase, Pusher and Web3.js.",
     ],
-    icon: React.createElement(LuGraduationCap),
     date: "Nov 2020 – Oct 2022",
   },
 ] as const;
@@ -175,40 +165,61 @@ export const projectsData = [
 ] as const;
 
 export const skillsData = [
-  "TypeScript",
-  "JavaScript",
-  "SQL",
-  "HTML",
-  "CSS",
-  "React",
-  "Next.js",
-  "React Query",
-  "Redux Toolkit",
-  "Context API",
-  "Tailwind CSS",
-  "React Native",
-  "Expo",
-  "New Architecture (JSI, TurboModules, Fabric)",
-  "Deep & Universal Linking",
-  "Node.js",
-  "Express.js",
-  "Nest.js",
-  "tRPC",
-  "REST APIs",
-  "GraphQL",
-  "WebSockets",
-  "Drizzle ORM",
-  "PostgreSQL",
-  "Firebase",
-  "AI Voice Agents",
-  "Workflow Automation",
-  "Microservices",
-  "Docker",
-  "Kubernetes",
-  "AWS",
-  "GCP",
-  "CI/CD",
-  "Git",
-  "Sentry",
-  "Mixpanel",
+  {
+    group: "Languages",
+    skills: ["TypeScript", "JavaScript", "SQL", "HTML", "CSS"],
+  },
+  {
+    group: "Web",
+    skills: [
+      "React",
+      "Next.js",
+      "React Query",
+      "Redux Toolkit",
+      "Context API",
+      "Tailwind CSS",
+    ],
+  },
+  {
+    group: "Mobile",
+    skills: [
+      "React Native",
+      "Expo",
+      "New Architecture (JSI, TurboModules, Fabric)",
+      "Deep & Universal Linking",
+    ],
+  },
+  {
+    group: "Backend",
+    skills: [
+      "Node.js",
+      "Express.js",
+      "Nest.js",
+      "tRPC",
+      "REST APIs",
+      "GraphQL",
+      "WebSockets",
+      "Drizzle ORM",
+      "PostgreSQL",
+      "Firebase",
+      "Microservices",
+    ],
+  },
+  {
+    group: "AI & automation",
+    skills: ["AI Voice Agents", "Workflow Automation"],
+  },
+  {
+    group: "Infrastructure",
+    skills: [
+      "Docker",
+      "Kubernetes",
+      "AWS",
+      "GCP",
+      "CI/CD",
+      "Git",
+      "Sentry",
+      "Mixpanel",
+    ],
+  },
 ] as const;

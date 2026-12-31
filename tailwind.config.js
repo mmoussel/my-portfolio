@@ -1,3 +1,5 @@
+const token = (name) => `rgb(var(--${name}) / <alpha-value>)`;
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
@@ -10,13 +12,21 @@ module.exports = {
   },
   theme: {
     extend: {
+      // Values live in app/globals.css, with a light and a dark set.
+      colors: {
+        ground: token("ground"),
+        surface: token("surface"),
+        ink: token("ink"),
+        muted: token("muted"),
+        line: token("line"),
+        accent: {
+          DEFAULT: token("accent"),
+          strong: token("accent-strong"),
+        },
+        "on-accent": token("on-accent"),
+      },
       transitionTimingFunction: {
         "out-quint": "cubic-bezier(0.23, 1, 0.32, 1)",
-      },
-      backgroundImage: {
-        "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
-        "gradient-conic":
-          "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
       },
     },
   },
