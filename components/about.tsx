@@ -22,15 +22,19 @@ export default function About() {
       <SectionHeading>About me</SectionHeading>
       <p className="mb-3">
         After graduating with a degree in{" "}
-        <span className="font-medium">Accounting</span>, I decided to pursue my
+        <span className="font-medium">Accounting and Business Management</span>, I decided to pursue my
         passion for programming. I enrolled in a coding bootcamp and learned{" "}
         <span className="font-medium">full-stack web development</span>.{" "}
         <span className="italic">My favorite part of programming</span> is the
         problem-solving aspect. I love the feeling of finally figuring out a
         solution to a problem. My core stack is{" "}
-        <span className="font-medium">React, Next.js, React Native</span>. I am
-        also familiar with NodeJs and MySql. I am always looking to learn new
-        technologies.
+        <span className="font-medium">
+          TypeScript, Next.js, React Native and Node.js
+        </span>
+        . I have 6+ years of experience building fintech and e-commerce products
+        across web, mobile and backend, and I'm currently building an{" "}
+        <span className="font-medium">AI-driven debt collection platform</span>.
+        I am always looking to learn new technologies.
       </p>
 
       <p>
