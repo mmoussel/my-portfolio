@@ -10,96 +10,116 @@ import { FaGithubSquare } from "react-icons/fa";
 import { useSectionInView } from "@/lib/hooks";
 import { useActiveSectionContext } from "@/context/active-section-context";
 import { fadeInScale, springPop, fadeInUp, introContainer } from "@/lib/animations";
+import portrait from "@/public/me.jpeg";
+import Typewriter, { type TypeSegment } from "./typewriter";
+
+const headline: TypeSegment[] = [
+  "Hello, I'm Mustafa.\nI'm a Senior ",
+  { text: "Full-Stack", className: "whitespace-nowrap" },
+  " Engineer\n",
+  {
+    text: "I enjoy building sites & apps",
+    className:
+      "mt-5 block text-xl font-medium leading-normal tracking-normal sm:text-2xl",
+  },
+];
+
+const pressable =
+  "motion-safe:active:scale-[0.97] motion-reduce:active:opacity-80 transition duration-[160ms] ease-out-quint";
+const secondary = `${pressable} flex h-14 items-center justify-center rounded-full border border-line bg-surface hover:border-muted`;
 
 export default function Intro() {
-  const { ref } = useSectionInView("Home", 0.5);
+  const { ref } = useSectionInView("Home");
   const { setActiveSection, setTimeOfLastClick } = useActiveSectionContext();
 
   return (
     <motion.section
       ref={ref}
       id="home"
-      className="mb-28 max-w-[50rem] text-center sm:mb-0 scroll-mt-[100rem]"
+      className="grid scroll-mt-[100rem] items-center gap-8 pt-28 lg:min-h-screen lg:grid-cols-2 lg:pt-20"
       variants={introContainer}
       initial="initial"
       animate="animate"
     >
-      <div className="flex items-center justify-center">
-        <div className="relative">
-          <motion.div
-            variants={fadeInScale}
-          >
+      <div>
+        <div className="relative w-fit">
+          <motion.div variants={fadeInScale}>
             <Image
-              src="/me.jpeg"
+              src={portrait}
               alt="Mustafa portrait"
               width="192"
               height="192"
               quality="95"
               priority={true}
-              className="h-24 w-24 rounded-full object-cover border-[0.35rem] border-white shadow-xl"
+              className="h-24 w-24 rounded-full object-cover"
             />
           </motion.div>
 
           <motion.span
-            className="absolute bottom-0 right-0 text-4xl"
+            className="absolute -right-2 bottom-0 text-4xl"
             variants={springPop}
           >
             👋
           </motion.span>
         </div>
+
+        <h1 className="mt-6 text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-[3.25rem] sm:leading-[1.05]">
+          <Typewriter segments={headline} speed={30} delay={0.3} />
+        </h1>
+
+        <motion.div
+          className="mt-9 flex flex-wrap items-center gap-3 text-lg font-semibold"
+          variants={fadeInUp}
+        >
+          <Link
+            href="#contact"
+            className={`${pressable} group flex h-14 items-center gap-2 rounded-full bg-accent px-7 text-on-accent hover:bg-accent-strong`}
+            onClick={() => {
+              setActiveSection("Contact");
+              setTimeOfLastClick(Date.now());
+            }}
+          >
+            Contact me here{" "}
+            <BsArrowRight className="transition motion-safe:group-hover:translate-x-1" />
+          </Link>
+
+          <a
+            className={`${secondary} group gap-2 px-7`}
+            href="/Mustafa-Elmoussel.pdf"
+            download
+          >
+            Download CV{" "}
+            <HiDownload className="transition motion-safe:group-hover:translate-y-1" />
+          </a>
+
+          <a
+            className={`${secondary} w-14`}
+            href="https://www.linkedin.com/in/mmoussel/"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="LinkedIn"
+          >
+            <BsLinkedin />
+          </a>
+
+          <a
+            className={`${secondary} w-14 text-[1.35rem]`}
+            href="https://github.com/mmoussel"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="GitHub"
+          >
+            <FaGithubSquare />
+          </a>
+        </motion.div>
       </div>
 
-      <motion.h1
-        className="mb-10 mt-4 px-4 text-2xl font-medium !leading-[1.5] sm:text-4xl"
-        variants={fadeInUp}
-      >
-        <span className="font-bold">Hello, I'm Mustafa.</span>
-        <br />
-        I'm a <span className="font-bold">Senior Full-Stack Engineer</span>
-        <br />I enjoy building <span className="italic">sites & apps</span>
-      </motion.h1>
-
-      <motion.div
-        className="flex flex-col sm:flex-row items-center justify-center gap-2 px-4 text-lg font-medium"
-        variants={fadeInUp}
-      >
-        <Link
-          href="#contact"
-          className="group bg-gray-900 text-white px-7 py-3 flex items-center gap-2 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-gray-900 dark:focus-visible:ring-white dark:focus-visible:ring-offset-gray-900 motion-safe:hover:scale-110 hover:bg-gray-950 motion-safe:active:scale-[0.97] motion-reduce:active:opacity-80 transition duration-[160ms] ease-out-quint"
-          onClick={() => {
-            setActiveSection("Contact");
-            setTimeOfLastClick(Date.now());
-          }}
-        >
-          Contact me here{" "}
-          <BsArrowRight className="opacity-70 motion-safe:group-hover:translate-x-1 transition" />
-        </Link>
-
-        <a
-          className="group bg-white px-7 py-3 flex items-center gap-2 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-gray-900 dark:focus-visible:ring-white dark:focus-visible:ring-offset-gray-900 motion-safe:hover:scale-110 motion-safe:active:scale-[0.97] motion-reduce:active:opacity-80 transition duration-[160ms] ease-out-quint cursor-pointer borderBlack dark:bg-white/10"
-          href="/Mustafa-Elmoussel.pdf"
-          download
-        >
-          Download CV{" "}
-          <HiDownload className="opacity-60 motion-safe:group-hover:translate-y-1 transition" />
-        </a>
-
-        <a
-          className="bg-white p-4 text-gray-700 hover:text-gray-950 flex items-center gap-2 rounded-full motion-safe:hover:scale-[1.15] motion-safe:active:scale-[0.97] motion-reduce:active:opacity-80 transition duration-[160ms] ease-out-quint cursor-pointer borderBlack dark:bg-white/10 dark:text-white/60"
-          href="https://www.linkedin.com/in/mmoussel/"
-          target="_blank"
-        >
-          <BsLinkedin />
-        </a>
-
-        <a
-          className="bg-white p-4 text-gray-700 flex items-center gap-2 text-[1.35rem] rounded-full motion-safe:hover:scale-[1.15] hover:text-gray-950 motion-safe:active:scale-[0.97] motion-reduce:active:opacity-80 transition duration-[160ms] ease-out-quint cursor-pointer borderBlack dark:bg-white/10 dark:text-white/60"
-          href="https://github.com/mmoussel"
-          target="_blank"
-        >
-          <FaGithubSquare />
-        </a>
-      </motion.div>
+      {/* Empty on purpose: marks where the 3D background puts the screens. */}
+      <div
+        data-stage
+        aria-hidden="true"
+        className="mt-6 aspect-[10/9] w-full lg:mt-0 lg:aspect-square xl:w-[115%]"
+      />
     </motion.section>
   );
 }

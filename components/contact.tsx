@@ -2,66 +2,67 @@
 
 import React from "react";
 import SectionHeading from "./section-heading";
-import { motion } from "framer-motion";
 import { useSectionInView } from "@/lib/hooks";
 import { sendEmail } from "@/actions/sendEmail";
 import SubmitBtn from "./submit-btn";
 import toast from "react-hot-toast";
-import { fadeInUp } from "@/lib/animations";
+
+const fieldClass =
+  "mt-2 w-full rounded-md border border-muted/60 bg-surface p-4 font-normal transition-colors hover:border-muted";
 
 export default function Contact() {
   const { ref } = useSectionInView("Contact", 0.75);
 
   return (
-    <motion.div
-      id="contact"
-      ref={ref}
-      className="mb-20 sm:mb-28 w-[min(100%,38rem)] text-center"
-      variants={fadeInUp}
-      initial="initial"
-      whileInView="animate"
-      viewport={{ once: true }}
-    >
+    <section id="contact" ref={ref} className="max-w-[42rem] scroll-mt-28">
       <SectionHeading>Contact me</SectionHeading>
 
-      <p className="text-gray-700 -mt-6 dark:text-white/80">
+      <p className="-mt-2 text-lg sm:-mt-6">
         Please contact me directly at{" "}
-        <a className="underline" href="mailto:moussel2011@gmail.com">
+        <a
+          className="font-medium text-accent underline underline-offset-4"
+          href="mailto:moussel2011@gmail.com"
+        >
           moussel2011@gmail.com
         </a>{" "}
         or through this form.
       </p>
 
       <form
-        className="mt-10 flex flex-col dark:text-black"
+        className="mt-10 flex flex-col gap-5 font-semibold"
         action={async (formData) => {
-          const { data, error } = await sendEmail(formData);
+          const { error } = await sendEmail(formData);
 
           if (error) {
             toast.error(error);
             return;
           }
 
-          toast.success("Email sent successfully!");
+          toast.success("Message sent");
         }}
       >
-        <input
-          className="h-14 px-4 rounded-lg borderBlack dark:bg-white dark:bg-opacity-80 dark:focus:bg-opacity-100 transition-colors dark:outline-none"
-          name="senderEmail"
-          type="email"
-          required
-          maxLength={500}
-          placeholder="Your email"
-        />
-        <textarea
-          className="h-52 my-3 rounded-lg borderBlack p-4 dark:bg-white dark:bg-opacity-80 dark:focus:bg-opacity-100 transition-colors dark:outline-none"
-          name="message"
-          placeholder="Your message"
-          required
-          maxLength={5000}
-        />
+        <label>
+          Your email
+          <input
+            className={fieldClass}
+            name="senderEmail"
+            type="email"
+            autoComplete="email"
+            required
+            maxLength={500}
+          />
+        </label>
+        <label>
+          Your message
+          <textarea
+            className={`${fieldClass} block h-52`}
+            name="message"
+            required
+            maxLength={5000}
+          />
+        </label>
         <SubmitBtn />
       </form>
-    </motion.div>
+    </section>
   );
 }

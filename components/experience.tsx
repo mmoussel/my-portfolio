@@ -2,65 +2,48 @@
 
 import React from "react";
 import SectionHeading from "./section-heading";
-import {
-  VerticalTimeline,
-  VerticalTimelineElement,
-} from "react-vertical-timeline-component";
-import "react-vertical-timeline-component/style.min.css";
 import { experiencesData } from "@/lib/data";
 import { useSectionInView } from "@/lib/hooks";
-import { useTheme } from "@/context/theme-context";
 
 export default function Experience() {
   const { ref } = useSectionInView("Experience");
-  const { theme } = useTheme();
 
   return (
-    <section id="experience" ref={ref} className="scroll-mt-28 mb-28 sm:mb-40">
+    <section id="experience" ref={ref} className="scroll-mt-28">
       <SectionHeading>My experience</SectionHeading>
-      <VerticalTimeline lineColor="">
-        {experiencesData.map((item, index) => (
-          <React.Fragment key={index}>
-            <VerticalTimelineElement
-              contentStyle={{
-                background:
-                  theme === "light" ? "#f3f4f6" : "rgba(255, 255, 255, 0.05)",
-                boxShadow: "none",
-                border: "1px solid rgba(0, 0, 0, 0.05)",
-                textAlign: "left",
-                padding: "1.3rem 2rem",
-              }}
-              contentArrowStyle={{
-                borderRight:
-                  theme === "light"
-                    ? "0.4rem solid #9ca3af"
-                    : "0.4rem solid rgba(255, 255, 255, 0.5)",
-              }}
-              date={item.date}
-              icon={<>{item.icon}</>}
-              iconStyle={{
-                background:
-                  theme === "light" ? "white" : "rgba(255, 255, 255, 0.15)",
-                fontSize: "1.5rem",
-              }}
-            >
-              <h3 className="font-semibold capitalize">{item.title}</h3>
-              <a className="font-normal !mt-0 cursor-pointer hover:underline" href={item.companySite} target="_blank">{item.location}</a>
-              {item.description.map((item) => (
-                <div key={item} className="flex items-start !mt-1">
-                  <p className="!mr-2 !font-normal text-gray-700 dark:text-white/75">
-                    {"\u2022"}
-                  </p>
+      <ol>
+        {experiencesData.map((item) => (
+          <li
+            key={item.location}
+            className="grid md:grid-cols-[12rem_1fr]"
+          >
+            <p className="mb-2 text-muted md:mb-0 md:pr-6">{item.date}</p>
 
-                  <p className=" !font-normal text-gray-700 dark:text-white/75">
-                    {item}
-                  </p>
-                </div>
-              ))}
-            </VerticalTimelineElement>
-          </React.Fragment>
+            <div className="relative border-l-2 border-line pb-12 pl-6 md:pl-10">
+              <span
+                aria-hidden="true"
+                className="absolute -left-[0.4375rem] top-2 h-3 w-3 rounded-full bg-accent"
+              />
+              <h3 className="text-2xl font-bold tracking-tight">
+                {item.title}
+              </h3>
+              <a
+                className="mt-1 inline-block font-medium text-accent underline-offset-4 hover:underline"
+                href={item.companySite}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {item.location}
+              </a>
+              <ul className="mt-4 max-w-[42rem] list-disc space-y-2 pl-5 leading-relaxed marker:text-muted">
+                {item.description.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ul>
+            </div>
+          </li>
         ))}
-      </VerticalTimeline>
+      </ol>
     </section>
   );
 }

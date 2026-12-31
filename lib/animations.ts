@@ -10,11 +10,6 @@ export const fadeInUp: Variants = {
   animate: { opacity: 1, y: 0, transition: baseTransition },
 };
 
-export const fadeInDown: Variants = {
-  initial: { opacity: 0, y: -20 },
-  animate: { opacity: 1, y: 0, transition: baseTransition },
-};
-
 export const fadeInScale: Variants = {
   initial: { opacity: 0, scale: 0.85 },
   animate: {

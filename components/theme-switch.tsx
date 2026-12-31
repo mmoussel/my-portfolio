@@ -16,7 +16,10 @@ export default function ThemeSwitch() {
 
   return (
     <button
-      className="fixed bottom-5 right-5 bg-white w-[3rem] h-[3rem] bg-opacity-80 backdrop-blur-[0.5rem] border border-white border-opacity-40 shadow-2xl rounded-full flex items-center justify-center motion-safe:hover:scale-[1.15] motion-safe:active:scale-[0.97] motion-reduce:active:opacity-80 transition duration-[160ms] ease-out-quint dark:bg-gray-950"
+      className="fixed bottom-5 right-5 z-50 bg-surface w-[3rem] h-[3rem] border border-line shadow-lg shadow-ink/10 rounded-full flex items-center justify-center motion-safe:hover:scale-[1.15] motion-safe:active:scale-[0.97] motion-reduce:active:opacity-80 transition duration-[160ms] ease-out-quint"
+      type="button"
+      aria-label="Dark theme"
+      aria-pressed={theme === "dark"}
       onClick={toggleTheme}
     >
       <BsSun className={iconClass(theme === "light")} />

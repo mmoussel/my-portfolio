@@ -2,9 +2,9 @@ import React from "react";
 
 export default function Footer() {
   return (
-    <footer className="mb-10 px-4 text-center text-gray-500">
+    <footer className="mx-auto w-full max-w-5xl px-5 pb-10 pr-20 text-muted lg:px-0">
       <small className="mb-2 block text-xs">
-        &copy; 2030 Mustafa. All rights reserved.
+        &copy; 2026 Mustafa. All rights reserved.
       </small>
       <p className="text-xs">
         <span className="font-semibold">About this website:</span> built with

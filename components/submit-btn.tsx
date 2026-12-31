@@ -9,7 +9,7 @@ export default function SubmitBtn() {
   return (
     <button
       type="submit"
-      className="group relative flex items-center justify-center h-[3rem] w-[8rem] bg-gray-900 text-white rounded-full outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-gray-900 dark:focus-visible:ring-white dark:focus-visible:ring-offset-gray-900 motion-safe:enabled:hover:scale-110 hover:bg-gray-950 motion-safe:enabled:active:scale-[0.97] motion-reduce:active:opacity-80 transition duration-[160ms] ease-out-quint dark:bg-white dark:bg-opacity-10 disabled:bg-opacity-65"
+      className="group relative flex items-center justify-center h-[3rem] w-[10rem] bg-accent text-on-accent font-semibold rounded-full enabled:hover:bg-accent-strong motion-safe:enabled:active:scale-[0.97] motion-reduce:active:opacity-80 transition duration-[160ms] ease-out-quint disabled:opacity-70"
       disabled={pending}
     >
       <span
@@ -18,7 +18,7 @@ export default function SubmitBtn() {
           pending ? "opacity-0 motion-safe:scale-95" : "opacity-100"
         )}
       >
-        Submit{" "}
+        Send message{" "}
         <FaPaperPlane className="text-xs opacity-70 transition-transform motion-safe:group-hover:translate-x-1 motion-safe:group-hover:-translate-y-1" />
       </span>
 
@@ -31,7 +31,7 @@ export default function SubmitBtn() {
       >
         <span
           className={clsx(
-            "h-5 w-5 rounded-full border-b-2 border-white",
+            "h-5 w-5 rounded-full border-b-2 border-on-accent",
             pending && "animate-spin"
           )}
         ></span>

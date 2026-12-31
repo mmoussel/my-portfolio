@@ -2,28 +2,54 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
-  --line-color: #e5e7eb;
+:root {
+  color-scheme: light;
+  --ground: 245 249 246;
+  --surface: 255 255 255;
+  --ink: 18 38 29;
+  --muted: 75 94 84;
+  --line: 208 220 212;
+  --accent: 10 118 72;
+  --accent-strong: 7 94 57;
+  --on-accent: 255 255 255;
 }
 
-html.dark {
-  --line-color: rgba(255, 255, 255, 0.2);
+:root.dark {
+  color-scheme: dark;
+  --ground: 14 30 23;
+  --surface: 23 43 34;
+  --ink: 234 243 237;
+  --muted: 164 185 173;
+  --line: 48 74 61;
+  --accent: 105 214 158;
+  --accent-strong: 143 230 185;
+  --on-accent: 10 32 22;
 }
 
-.borderBlack {
-  @apply border border-black/10;
-}
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display), sans-serif;
+    text-wrap: balance;
+  }
 
-/* The timeline library slides cards 100px; its selectors need !important to override. */
-@media (prefers-reduced-motion: reduce) {
-  .vertical-timeline--animate .vertical-timeline-element-icon.bounce-in,
-  .vertical-timeline--animate .vertical-timeline-element-content.bounce-in {
-    animation: timeline-fade 0.2s ease !important;
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-ground;
   }
 }
 
-@keyframes timeline-fade {
-  from {
-    opacity: 0;
-  }
+/* Out of flow, so it never changes where the text wraps. */
+.type-caret {
+  position: relative;
+}
+
+.type-caret::after {
+  content: "";
+  position: absolute;
+  left: 0.06em;
+  bottom: -0.08em;
+  width: max(2px, 0.07em);
+  height: 1em;
+  background: rgb(var(--accent));
 }

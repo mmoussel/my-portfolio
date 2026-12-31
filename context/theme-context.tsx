@@ -32,18 +32,10 @@ export default function ThemeContextProvider({
     }
   };
 
+  // The script in app/layout.tsx has already applied a saved dark theme.
   useEffect(() => {
-    const localTheme = window.localStorage.getItem("theme") as Theme | null;
-
-    if (localTheme) {
-      setTheme(localTheme);
-
-      if (localTheme === "dark") {
-        document.documentElement.classList.add("dark");
-      }
-    } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+    if (document.documentElement.classList.contains("dark")) {
       setTheme("dark");
-      document.documentElement.classList.add("dark");
     }
   }, []);
 
