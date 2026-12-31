@@ -10,8 +10,8 @@ import { FaGithubSquare } from "react-icons/fa";
 import { useSectionInView } from "@/lib/hooks";
 import { useActiveSectionContext } from "@/context/active-section-context";
 import { fadeInScale, springPop, fadeInUp, introContainer } from "@/lib/animations";
-import portrait from "@/public/portrait.svg";
-import portraitOnDark from "@/public/portrait-on-dark.svg";
+import avatar from "@/public/avatar.png";
+import avatarOnDark from "@/public/avatar-on-dark.png";
 import Typewriter, { type TypeSegment } from "./typewriter";
 
 const headline: TypeSegment[] = [
@@ -46,20 +46,20 @@ export default function Intro() {
         <div className="relative w-fit">
           <motion.div variants={fadeInScale}>
             <Image
-              src={portrait}
+              src={avatar}
               alt="Mustafa portrait"
-              width="192"
-              height="192"
+              width="208"
+              height="208"
               priority={true}
-              className="h-24 w-24 dark:hidden"
+              className="-ml-1 h-[6.5rem] w-[6.5rem] dark:hidden"
             />
             <Image
-              src={portraitOnDark}
+              src={avatarOnDark}
               alt="Mustafa portrait"
-              width="192"
-              height="192"
+              width="208"
+              height="208"
               priority={true}
-              className="hidden h-24 w-24 dark:block"
+              className="-ml-1 hidden h-[6.5rem] w-[6.5rem] dark:block"
             />
           </motion.div>
 
