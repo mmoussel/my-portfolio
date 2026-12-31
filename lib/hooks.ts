@@ -3,10 +3,15 @@ import { useEffect } from "react";
 import { useInView } from "react-intersection-observer";
 import type { SectionName } from "./types";
 
-export function useSectionInView(sectionName: SectionName, threshold = 0.75) {
-  const { ref, inView } = useInView({
-    threshold,
-  });
+// By default a section is active while it crosses the middle of the viewport,
+// which works for sections taller than the screen. The first and last sections
+// may never reach the middle, so they pass a visible-ratio threshold instead.
+export function useSectionInView(sectionName: SectionName, threshold?: number) {
+  const { ref, inView } = useInView(
+    threshold === undefined
+      ? { rootMargin: "-50% 0px -50% 0px" }
+      : { threshold }
+  );
   const { setActiveSection, timeOfLastClick } = useActiveSectionContext();
 
   useEffect(() => {

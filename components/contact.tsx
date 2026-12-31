@@ -10,7 +10,7 @@ import toast from "react-hot-toast";
 import { fadeInUp } from "@/lib/animations";
 
 export default function Contact() {
-  const { ref } = useSectionInView("Contact");
+  const { ref } = useSectionInView("Contact", 0.75);
 
   return (
     <motion.div
