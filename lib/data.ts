@@ -40,6 +40,7 @@ export const contactInfo = {
 export const experiencesData = [
   {
     title: "Senior Full-Stack Engineer",
+    company: "Ebra",
     location: "@Ebra",
     companySite: "https://www.linkedin.com/company/ebra-ai/",
     description: [
@@ -52,6 +53,7 @@ export const experiencesData = [
   },
   {
     title: "Senior Software Engineer",
+    company: "Barakah",
     location: "@Barakah, Saudi",
     companySite: "https://www.linkedin.com/company/barakahapp/",
     description: [
@@ -63,11 +65,12 @@ export const experiencesData = [
   },
   {
     title: "Frontend & Mobile Apps Software Engineer",
+    company: "FinFlx",
     location: "@FinFlx (YC W22), Dubai",
     companySite: "https://www.linkedin.com/company/finflx",
     description: [
       "Led development of web and mobile apps in Next.js, React and React Native.",
-      "Built and published a React Native app where employees manage their gratuity and open savings and investment accounts.",
+      "Built a React Native app from scratch to release, where employees manage their gratuity and open savings and investment accounts.",
       "Automated testing and App Store and Google Play releases with CI/CD, plus CodePush updates via App Center.",
       "Maintained the Next.js dashboard companies use to manage employee gratuity and other HR tasks.",
     ],
@@ -75,6 +78,7 @@ export const experiencesData = [
   },
   {
     title: "Mobile Apps Developer",
+    company: "Sonbol",
     location: "@Dar Sonbol Co. Ltd.",
     companySite: "https://darsonbol.com/",
     description: [
@@ -86,6 +90,7 @@ export const experiencesData = [
   },
   {
     title: "Frontend Developer",
+    company: "WinFi",
     location: "@WinFi, Cairo",
     companySite: "https://www.linkedin.com/company/winfi",
     description: [
@@ -96,6 +101,7 @@ export const experiencesData = [
   },
   {
     title: "Frontend Developer | Mobile Apps Developer",
+    company: "Valoro",
     location: "@Valoro, Cairo",
     companySite: "https://www.linkedin.com/company/valoro-xyz",
     description: [
@@ -170,62 +176,122 @@ export const projectsData = [
   },
 ] as const;
 
-export const skillsData = [
+export type Company = (typeof experiencesData)[number]["company"];
+
+// Where a skill was used, revealed when its pill expands. A company can carry a note,
+// e.g. "Barakah (NativeWind)".
+export type SkillSource = Company | `${Company} (${string})` | "Courses";
+
+export type Skill = { name: string; usedAt?: readonly SkillSource[] };
+
+const everyCompany = experiencesData.map(({ company }) => company);
+
+export const skillsData: readonly {
+  group: string;
+  skills: readonly Skill[];
+}[] = [
   {
     group: "Languages",
-    skills: ["TypeScript", "JavaScript", "SQL", "HTML", "CSS"],
+    skills: [
+      { name: "TypeScript", usedAt: everyCompany },
+      { name: "JavaScript", usedAt: everyCompany },
+      { name: "SQL", usedAt: ["Ebra"] },
+      { name: "HTML", usedAt: ["Ebra", "FinFlx", "WinFi", "Valoro"] },
+      { name: "CSS", usedAt: ["Ebra", "FinFlx", "WinFi", "Valoro"] },
+    ],
   },
   {
     group: "Web",
     skills: [
-      "React",
-      "Next.js",
-      "React Query",
-      "Redux Toolkit",
-      "Context API",
-      "Tailwind CSS",
+      { name: "React", usedAt: ["Ebra", "FinFlx", "WinFi", "Valoro"] },
+      { name: "Next.js", usedAt: ["Ebra", "FinFlx", "Valoro"] },
+      { name: "React Query", usedAt: ["FinFlx", "Sonbol", "WinFi"] },
+      { name: "Redux Toolkit", usedAt: ["Valoro"] },
+      {
+        name: "Context API",
+        usedAt: ["Barakah", "FinFlx", "Sonbol", "Valoro"],
+      },
+      { name: "Tailwind CSS", usedAt: ["Ebra", "Barakah (NativeWind)"] },
     ],
   },
   {
     group: "Mobile",
     skills: [
-      "React Native",
-      "Expo",
-      "New Architecture (JSI, TurboModules, Fabric)",
-      "Deep & Universal Linking",
+      {
+        name: "React Native",
+        usedAt: ["Barakah", "FinFlx", "Sonbol", "Valoro"],
+      },
+      { name: "Expo", usedAt: ["Barakah"] },
+      {
+        name: "New Architecture (JSI, TurboModules, Fabric)",
+        usedAt: ["Barakah"],
+      },
+      {
+        name: "React Navigation",
+        usedAt: ["Barakah", "FinFlx", "Sonbol", "Valoro"],
+      },
+      {
+        name: "Deep & Universal Linking",
+        usedAt: ["Barakah", "FinFlx", "Sonbol", "Valoro"],
+      },
+      {
+        name: "Firebase Cloud Messaging",
+        usedAt: ["Barakah", "FinFlx", "Sonbol", "Valoro"],
+      },
+      { name: "Maps", usedAt: ["Barakah", "Sonbol"] },
+      { name: "OTA Updates (CodePush)", usedAt: ["Barakah", "FinFlx"] },
+      {
+        name: "App Store & Google Play Releases",
+        usedAt: ["Barakah", "FinFlx", "Sonbol", "Valoro"],
+      },
     ],
   },
   {
     group: "Backend",
     skills: [
-      "Node.js",
-      "Express.js",
-      "Nest.js",
-      "tRPC",
-      "REST APIs",
-      "GraphQL",
-      "WebSockets",
-      "Drizzle ORM",
-      "PostgreSQL",
-      "Firebase",
-      "Microservices",
+      { name: "Node.js", usedAt: ["Ebra"] },
+      { name: "Express.js", usedAt: ["Ebra"] },
+      { name: "Nest.js", usedAt: ["Courses"] },
+      { name: "tRPC", usedAt: ["Ebra"] },
+      { name: "REST APIs", usedAt: ["Ebra"] },
+      { name: "GraphQL", usedAt: ["Sonbol"] },
+      { name: "WebSockets", usedAt: ["Valoro"] },
+      { name: "Drizzle ORM", usedAt: ["Ebra"] },
+      { name: "PostgreSQL", usedAt: ["Ebra"] },
+      { name: "AlloyDB", usedAt: ["Ebra"] },
+      {
+        name: "Firestore & Realtime Database",
+        usedAt: ["Ebra", "Barakah", "FinFlx", "Valoro"],
+      },
+      { name: "Microservices", usedAt: ["Courses"] },
+    ],
+  },
+  {
+    group: "Payments & identity",
+    skills: [
+      { name: "Payments (Apple Pay, Tabby, Tamara)", usedAt: ["Barakah", "Sonbol"] },
+      { name: "KYC (SumSub)", usedAt: ["FinFlx"] },
     ],
   },
   {
     group: "AI & automation",
-    skills: ["AI Voice Agents", "Workflow Automation"],
+    skills: [
+      { name: "AI Voice Agents", usedAt: ["Ebra"] },
+      { name: "Workflow Automation", usedAt: ["Ebra"] },
+    ],
   },
   {
     group: "Infrastructure",
     skills: [
-      "Docker",
-      "Kubernetes",
-      "AWS",
-      "GCP",
-      "CI/CD",
-      "Git",
-      "Sentry",
-      "Mixpanel",
+      { name: "Docker", usedAt: ["Ebra", "FinFlx"] },
+      { name: "Kubernetes", usedAt: ["Ebra"] },
+      { name: "AWS", usedAt: ["Ebra"] },
+      { name: "GCP", usedAt: ["Ebra"] },
+      { name: "CI/CD", usedAt: ["Ebra", "Barakah", "FinFlx"] },
+      { name: "Automated Testing", usedAt: ["FinFlx"] },
+      { name: "Git", usedAt: everyCompany },
+      { name: "Sentry", usedAt: ["Barakah", "FinFlx"] },
+      { name: "Mixpanel", usedAt: ["Barakah", "FinFlx"] },
     ],
   },
-] as const;
+];
