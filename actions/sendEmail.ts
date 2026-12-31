@@ -3,8 +3,11 @@
 import React from "react";
 import { Resend } from "resend";
 import { validateString } from "@/lib/utils";
-import { contactInfo } from "@/lib/data";
 import ContactFormEmail from "@/email/contact-form-email";
+
+// The resend.dev test sender only delivers to the Resend account's own address.
+// Verify elmoussel.com in Resend and change `from` before pointing this elsewhere.
+const FORM_RECIPIENT = "moussel2011@gmail.com";
 
 export const sendEmail = async (formData: FormData) => {
   const senderEmail = formData.get("senderEmail");
@@ -28,7 +31,7 @@ export const sendEmail = async (formData: FormData) => {
     const resend = new Resend(process.env.RESEND_API_KEY);
     data = await resend.emails.send({
       from: "Contact Form <onboarding@resend.dev>",
-      to: contactInfo.email,
+      to: FORM_RECIPIENT,
       // The sender is in the subject so Gmail doesn't merge everyone into one thread.
       subject: `Portfolio message from ${senderEmail.replace(/\s+/g, " ")}`,
       reply_to: senderEmail,

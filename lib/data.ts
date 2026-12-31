@@ -32,7 +32,7 @@ export const links = [
 ] as const;
 
 export const contactInfo = {
-  email: "moussel2011@gmail.com",
+  email: "mustafa@elmoussel.com",
   phone: "+201110606934",
   phoneDisplay: "+20 111 060 6934",
 } as const;
