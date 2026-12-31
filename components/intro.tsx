@@ -10,6 +10,7 @@ import { FaGithubSquare } from "react-icons/fa";
 import { useSectionInView } from "@/lib/hooks";
 import { useActiveSectionContext } from "@/context/active-section-context";
 import { fadeInScale, springPop, fadeInUp, introContainer } from "@/lib/animations";
+import portrait from "@/public/me.jpeg";
 import Typewriter, { type TypeSegment } from "./typewriter";
 
 const headline: TypeSegment[] = [
@@ -44,7 +45,7 @@ export default function Intro() {
         <div className="relative w-fit">
           <motion.div variants={fadeInScale}>
             <Image
-              src="/me.jpeg"
+              src={portrait}
               alt="Mustafa portrait"
               width="192"
               height="192"
