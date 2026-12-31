@@ -1,12 +1,13 @@
 "use client";
 
-import React, { useId, useLayoutEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
-import type { Skill } from "@/lib/data";
+import React, { RefObject, useId, useLayoutEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import type { Skill, SkillSource } from "@/lib/data";
 import { staggerItem } from "@/lib/animations";
 
-const chip =
-  "rounded-md border border-line bg-surface px-3 py-1.5 text-[0.9375rem] sm:px-3.5 sm:py-2 sm:text-base";
+const surface = "rounded-md border bg-surface";
+const padding = "px-3 py-1.5 sm:px-3.5 sm:py-2";
+const label = "text-[0.9375rem] sm:text-base";
 
 const VIEWPORT_GUTTER = 12;
 
@@ -23,11 +24,15 @@ export default function SkillChip({
   onOpen,
   onClose,
 }: SkillChipProps) {
-  const tooltipId = useId();
+  const companiesId = useId();
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
   if (!skill.usedAt?.length) {
     return (
-      <motion.li className={chip} variants={staggerItem}>
+      <motion.li
+        className={`${surface} ${padding} ${label} border-line`}
+        variants={staggerItem}
+      >
         {skill.name}
       </motion.li>
     );
@@ -41,11 +46,10 @@ export default function SkillChip({
       onPointerLeave={(e) => e.pointerType === "mouse" && onClose()}
     >
       <button
+        ref={buttonRef}
         type="button"
-        className={`${chip} cursor-default text-left transition-colors duration-150 hover:border-accent ${
-          open ? "border-accent" : ""
-        }`}
-        aria-describedby={open ? tooltipId : undefined}
+        className={`${surface} ${padding} ${label} block cursor-default border-line text-left`}
+        aria-describedby={open ? companiesId : undefined}
         // Safari doesn't focus a tapped button, so taps open it through click.
         onClick={onOpen}
         onFocus={onOpen}
@@ -53,41 +57,99 @@ export default function SkillChip({
       >
         {skill.name}
       </button>
-      {open && <Tooltip id={tooltipId}>{skill.usedAt.join(" · ")}</Tooltip>}
+      <AnimatePresence>
+        {open && (
+          <ExpandedChip
+            key="expanded"
+            id={companiesId}
+            name={skill.name}
+            usedAt={skill.usedAt}
+            chipRef={buttonRef}
+          />
+        )}
+      </AnimatePresence>
     </motion.li>
   );
 }
 
-function Tooltip({ id, children }: { id: string; children: string }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const [shift, setShift] = useState(0);
+type ExpandedChipProps = {
+  id: string;
+  name: string;
+  usedAt: readonly SkillSource[];
+  chipRef: RefObject<HTMLElement>;
+};
 
-  // Centred on the chip, then nudged sideways if it would leave the screen.
+// Starts exactly on top of the chip and grows over its neighbours, so the list
+// never reflows. It ignores the pointer, which keeps covered chips hoverable.
+function ExpandedChip({ id, name, usedAt, chipRef }: ExpandedChipProps) {
+  const contentRef = useRef<HTMLSpanElement>(null);
+  const reduceMotion = useReducedMotion();
+  const [chip] = useState(() => {
+    const rect = chipRef.current?.getBoundingClientRect();
+    return { width: rect?.width ?? 0, height: rect?.height ?? 0, x: 0 };
+  });
+  const [size, setSize] = useState(chip);
+
   useLayoutEffect(() => {
-    if (!ref.current) return;
-    const { left, right } = ref.current.getBoundingClientRect();
+    if (!contentRef.current || !chipRef.current) return;
+    const content = contentRef.current.getBoundingClientRect();
+    const { left } = chipRef.current.getBoundingClientRect();
+    // The content box sits inside a 1px border on each side.
+    const width = content.width + 2;
     const maxRight = document.documentElement.clientWidth - VIEWPORT_GUTTER;
-    if (left < VIEWPORT_GUTTER) setShift(VIEWPORT_GUTTER - left);
-    else if (right > maxRight) setShift(maxRight - right);
-  }, []);
+    setSize({
+      width,
+      height: content.height + 2,
+      x: Math.min(0, maxRight - (left + width)),
+    });
+  }, [chipRef]);
 
   return (
-    // The bottom padding bridges the gap, so the pointer can reach the tooltip.
-    <span
-      ref={ref}
-      id={id}
-      role="tooltip"
-      className="absolute bottom-full left-1/2 z-10 w-max max-w-[calc(100vw-1.5rem)] pb-2"
-      style={{ transform: `translateX(calc(-50% + ${shift}px))` }}
+    <motion.span
+      className={`${surface} pointer-events-none absolute left-0 top-0 overflow-hidden border-accent shadow-lg`}
+      initial={{ ...chip, zIndex: 20 }}
+      animate={{ ...size, zIndex: 20 }}
+      exit={{ ...chip, zIndex: 10 }}
+      transition={
+        reduceMotion
+          ? { duration: 0 }
+          : { type: "spring", duration: 0.4, bounce: 0, zIndex: { duration: 0 } }
+      }
     >
-      <motion.span
-        className="block rounded-md bg-ink px-3 py-1.5 text-sm font-medium text-ground shadow-lg"
-        initial={{ opacity: 0, y: 4 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.15, ease: [0.23, 1, 0.32, 1] }}
+      <span
+        ref={contentRef}
+        className={`${padding} block w-max max-w-[calc(100vw-1.5rem-2px)]`}
+        style={{ minWidth: chip.width - 2 }}
       >
-        {children}
-      </motion.span>
-    </span>
+        {/* Same width as the chip, so the name wraps and sits identically. */}
+        <span
+          aria-hidden="true"
+          className={`${label} -mx-3 block px-3 sm:-mx-3.5 sm:px-3.5`}
+          style={{ width: chip.width - 2 }}
+        >
+          {name}
+        </span>
+        <span
+          id={id}
+          className="block pt-0.5 text-sm font-medium text-accent"
+        >
+          {usedAt.map((source, i) => (
+            <motion.span
+              key={source}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0, transition: { duration: 0.1 } }}
+              transition={{
+                duration: reduceMotion ? 0 : 0.25,
+                delay: reduceMotion ? 0 : 0.08 + i * 0.03,
+              }}
+            >
+              {i > 0 && " · "}
+              {source}
+            </motion.span>
+          ))}
+        </span>
+      </span>
+    </motion.span>
   );
 }

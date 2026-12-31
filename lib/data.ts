@@ -178,7 +178,7 @@ export const projectsData = [
 
 export type Company = (typeof experiencesData)[number]["company"];
 
-// Where a skill was used, shown in its tooltip. A company can carry a note,
+// Where a skill was used, revealed when its pill expands. A company can carry a note,
 // e.g. "Barakah (NativeWind)".
 export type SkillSource = Company | `${Company} (${string})` | "Courses";
 
@@ -220,7 +220,10 @@ export const skillsData: readonly {
         usedAt: ["Barakah", "FinFlx", "Sonbol", "Valoro"],
       },
       { name: "Expo", usedAt: ["Barakah"] },
-      { name: "New Architecture (JSI, TurboModules, Fabric)" },
+      {
+        name: "New Architecture (JSI, TurboModules, Fabric)",
+        usedAt: ["Barakah"],
+      },
       { name: "React Navigation", usedAt: ["Sonbol"] },
       {
         name: "Deep & Universal Linking",
@@ -261,7 +264,7 @@ export const skillsData: readonly {
   {
     group: "Payments & identity",
     skills: [
-      { name: "Payments (Apple Pay, Tabby, Tamara)", usedAt: ["Sonbol"] },
+      { name: "Payments (Apple Pay, Tabby, Tamara)", usedAt: ["Barakah", "Sonbol"] },
       { name: "KYC (SumSub)", usedAt: ["FinFlx"] },
     ],
   },

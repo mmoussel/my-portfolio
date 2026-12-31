@@ -10,7 +10,7 @@ import { denseStaggerContainer } from "@/lib/animations";
 
 export default function Skills() {
   const { ref } = useSectionInView("Skills");
-  // Held here so only one tooltip is open at a time.
+  // Held here so only one pill is expanded at a time.
   const [openSkill, setOpenSkill] = useState<string | null>(null);
 
   useEffect(() => {
