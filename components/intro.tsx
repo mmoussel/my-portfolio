@@ -10,7 +10,8 @@ import { FaGithubSquare } from "react-icons/fa";
 import { useSectionInView } from "@/lib/hooks";
 import { useActiveSectionContext } from "@/context/active-section-context";
 import { fadeInScale, springPop, fadeInUp, introContainer } from "@/lib/animations";
-import portrait from "@/public/me.jpeg";
+import portrait from "@/public/portrait.svg";
+import portraitOnDark from "@/public/portrait-on-dark.svg";
 import Typewriter, { type TypeSegment } from "./typewriter";
 
 const headline: TypeSegment[] = [
@@ -49,9 +50,16 @@ export default function Intro() {
               alt="Mustafa portrait"
               width="192"
               height="192"
-              quality="95"
               priority={true}
-              className="h-24 w-24 rounded-full object-cover"
+              className="h-24 w-24 dark:hidden"
+            />
+            <Image
+              src={portraitOnDark}
+              alt="Mustafa portrait"
+              width="192"
+              height="192"
+              priority={true}
+              className="hidden h-24 w-24 dark:block"
             />
           </motion.div>
 
