@@ -2,10 +2,9 @@
 
 import React from "react";
 import { Resend } from "resend";
-import { validateString, getErrorMessage } from "@/lib/utils";
+import { validateString } from "@/lib/utils";
+import { contactInfo } from "@/lib/data";
 import ContactFormEmail from "@/email/contact-form-email";
-
-const resend = new Resend(process.env.RESEND_API_KEY);
 
 export const sendEmail = async (formData: FormData) => {
   const senderEmail = formData.get("senderEmail");
@@ -25,10 +24,13 @@ export const sendEmail = async (formData: FormData) => {
 
   let data;
   try {
+    // Created here because the constructor throws when the key is missing.
+    const resend = new Resend(process.env.RESEND_API_KEY);
     data = await resend.emails.send({
       from: "Contact Form <onboarding@resend.dev>",
-      to: "moussel2011@gmail.com",
-      subject: "Message from contact form",
+      to: contactInfo.email,
+      // The sender is in the subject so Gmail doesn't merge everyone into one thread.
+      subject: `Portfolio message from ${senderEmail.replace(/\s+/g, " ")}`,
       reply_to: senderEmail,
       react: React.createElement(ContactFormEmail, {
         message: message,
@@ -36,8 +38,9 @@ export const sendEmail = async (formData: FormData) => {
       }),
     });
   } catch (error: unknown) {
+    console.error("Contact form email failed", error);
     return {
-      error: getErrorMessage(error),
+      error: "Your message wasn't sent. Please try again, or email me directly.",
     };
   }
 
