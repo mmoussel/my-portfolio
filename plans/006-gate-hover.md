@@ -1,6 +1,6 @@
 # 006 — Apply hover styles only on devices that hover
 
-- **Status**: TODO
+- **Status**: DONE
 - **Commit**: 9e08122
 - **Severity**: MEDIUM
 - **Category**: Accessibility

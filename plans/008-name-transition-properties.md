@@ -1,6 +1,6 @@
 # 008 — Replace transition-all with named properties
 
-- **Status**: TODO
+- **Status**: DONE
 - **Commit**: 9e08122
 - **Severity**: LOW
 - **Category**: Performance

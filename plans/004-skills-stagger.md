@@ -1,6 +1,6 @@
 # 004 — Shorten the skills stagger
 
-- **Status**: TODO
+- **Status**: DONE
 - **Commit**: 9e08122
 - **Severity**: MEDIUM
 - **Category**: Easing & duration

@@ -1,6 +1,6 @@
 # 009 — Crossfade the theme icon and submit state
 
-- **Status**: TODO
+- **Status**: DONE
 - **Commit**: 9e08122
 - **Severity**: LOW
 - **Category**: Missed opportunities

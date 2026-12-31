@@ -1,6 +1,6 @@
 # 002 — Use the intended ease-out-quint curve
 
-- **Status**: TODO
+- **Status**: DONE
 - **Commit**: 9e08122
 - **Severity**: MEDIUM
 - **Category**: Easing & duration

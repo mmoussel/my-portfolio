@@ -1,6 +1,6 @@
 # 003 — Make the intro stagger actually run
 
-- **Status**: TODO
+- **Status**: DONE
 - **Commit**: 9e08122
 - **Severity**: MEDIUM
 - **Category**: Cohesion & tokens

@@ -9,24 +9,25 @@ import { HiDownload } from "react-icons/hi";
 import { FaGithubSquare } from "react-icons/fa";
 import { useSectionInView } from "@/lib/hooks";
 import { useActiveSectionContext } from "@/context/active-section-context";
-import { fadeInScale, springPop, fadeInUp, baseTransition } from "@/lib/animations";
+import { fadeInScale, springPop, fadeInUp, introContainer } from "@/lib/animations";
 
 export default function Intro() {
   const { ref } = useSectionInView("Home", 0.5);
   const { setActiveSection, setTimeOfLastClick } = useActiveSectionContext();
 
   return (
-    <section
+    <motion.section
       ref={ref}
       id="home"
       className="mb-28 max-w-[50rem] text-center sm:mb-0 scroll-mt-[100rem]"
+      variants={introContainer}
+      initial="initial"
+      animate="animate"
     >
       <div className="flex items-center justify-center">
         <div className="relative">
           <motion.div
             variants={fadeInScale}
-            initial="initial"
-            animate="animate"
           >
             <Image
               src="/me.jpeg"
@@ -42,8 +43,6 @@ export default function Intro() {
           <motion.span
             className="absolute bottom-0 right-0 text-4xl"
             variants={springPop}
-            initial="initial"
-            animate="animate"
           >
             👋
           </motion.span>
@@ -53,9 +52,6 @@ export default function Intro() {
       <motion.h1
         className="mb-10 mt-4 px-4 text-2xl font-medium !leading-[1.5] sm:text-4xl"
         variants={fadeInUp}
-        initial="initial"
-        animate="animate"
-        transition={{ ...baseTransition, delay: 0.2 }}
       >
         <span className="font-bold">Hello, I'm Mustafa.</span>
         <br />
@@ -66,33 +62,30 @@ export default function Intro() {
       <motion.div
         className="flex flex-col sm:flex-row items-center justify-center gap-2 px-4 text-lg font-medium"
         variants={fadeInUp}
-        initial="initial"
-        animate="animate"
-        transition={{ ...baseTransition, delay: 0.3 }}
       >
         <Link
           href="#contact"
-          className="group bg-gray-900 text-white px-7 py-3 flex items-center gap-2 rounded-full outline-none focus:scale-110 hover:scale-110 hover:bg-gray-950 active:scale-105 transition"
+          className="group bg-gray-900 text-white px-7 py-3 flex items-center gap-2 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-gray-900 dark:focus-visible:ring-white dark:focus-visible:ring-offset-gray-900 motion-safe:hover:scale-110 hover:bg-gray-950 motion-safe:active:scale-[0.97] motion-reduce:active:opacity-80 transition duration-[160ms] ease-out-quint"
           onClick={() => {
             setActiveSection("Contact");
             setTimeOfLastClick(Date.now());
           }}
         >
           Contact me here{" "}
-          <BsArrowRight className="opacity-70 group-hover:translate-x-1 transition" />
+          <BsArrowRight className="opacity-70 motion-safe:group-hover:translate-x-1 transition" />
         </Link>
 
         <a
-          className="group bg-white px-7 py-3 flex items-center gap-2 rounded-full outline-none focus:scale-110 hover:scale-110 active:scale-105 transition cursor-pointer borderBlack dark:bg-white/10"
+          className="group bg-white px-7 py-3 flex items-center gap-2 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-gray-900 dark:focus-visible:ring-white dark:focus-visible:ring-offset-gray-900 motion-safe:hover:scale-110 motion-safe:active:scale-[0.97] motion-reduce:active:opacity-80 transition duration-[160ms] ease-out-quint cursor-pointer borderBlack dark:bg-white/10"
           href="/Mustafa-Elmoussel.pdf"
           download
         >
           Download CV{" "}
-          <HiDownload className="opacity-60 group-hover:translate-y-1 transition" />
+          <HiDownload className="opacity-60 motion-safe:group-hover:translate-y-1 transition" />
         </a>
 
         <a
-          className="bg-white p-4 text-gray-700 hover:text-gray-950 flex items-center gap-2 rounded-full focus:scale-[1.15] hover:scale-[1.15] active:scale-105 transition cursor-pointer borderBlack dark:bg-white/10 dark:text-white/60"
+          className="bg-white p-4 text-gray-700 hover:text-gray-950 flex items-center gap-2 rounded-full motion-safe:hover:scale-[1.15] motion-safe:active:scale-[0.97] motion-reduce:active:opacity-80 transition duration-[160ms] ease-out-quint cursor-pointer borderBlack dark:bg-white/10 dark:text-white/60"
           href="https://www.linkedin.com/in/mmoussel/"
           target="_blank"
         >
@@ -100,13 +93,13 @@ export default function Intro() {
         </a>
 
         <a
-          className="bg-white p-4 text-gray-700 flex items-center gap-2 text-[1.35rem] rounded-full focus:scale-[1.15] hover:scale-[1.15] hover:text-gray-950 active:scale-105 transition cursor-pointer borderBlack dark:bg-white/10 dark:text-white/60"
+          className="bg-white p-4 text-gray-700 flex items-center gap-2 text-[1.35rem] rounded-full motion-safe:hover:scale-[1.15] hover:text-gray-950 motion-safe:active:scale-[0.97] motion-reduce:active:opacity-80 transition duration-[160ms] ease-out-quint cursor-pointer borderBlack dark:bg-white/10 dark:text-white/60"
           href="https://github.com/mmoussel"
           target="_blank"
         >
           <FaGithubSquare />
         </a>
       </motion.div>
-    </section>
+    </motion.section>
   );
 }

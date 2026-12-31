@@ -1,6 +1,6 @@
 # 005 — Give buttons real press and focus feedback
 
-- **Status**: TODO
+- **Status**: DONE
 - **Commit**: 9e08122
 - **Severity**: MEDIUM
 - **Category**: Physicality & origin

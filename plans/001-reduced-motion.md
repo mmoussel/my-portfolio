@@ -1,6 +1,6 @@
 # 001 — Respect prefers-reduced-motion
 
-- **Status**: TODO
+- **Status**: DONE
 - **Commit**: 9e08122
 - **Severity**: MEDIUM
 - **Category**: Accessibility
