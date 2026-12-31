@@ -70,7 +70,7 @@ export const experiencesData = [
     companySite: "https://www.linkedin.com/company/finflx",
     description: [
       "Led development of web and mobile apps in Next.js, React and React Native.",
-      "Built and published a React Native app where employees manage their gratuity and open savings and investment accounts.",
+      "Built a React Native app from scratch to release, where employees manage their gratuity and open savings and investment accounts.",
       "Automated testing and App Store and Google Play releases with CI/CD, plus CodePush updates via App Center.",
       "Maintained the Next.js dashboard companies use to manage employee gratuity and other HR tasks.",
     ],
@@ -207,9 +207,11 @@ export const skillsData: readonly {
       { name: "Next.js", usedAt: ["Ebra", "FinFlx", "Valoro"] },
       { name: "React Query", usedAt: ["FinFlx", "Sonbol", "WinFi"] },
       { name: "Redux Toolkit", usedAt: ["Valoro"] },
-      { name: "Context API", usedAt: ["Sonbol"] },
+      {
+        name: "Context API",
+        usedAt: ["Barakah", "FinFlx", "Sonbol", "Valoro"],
+      },
       { name: "Tailwind CSS", usedAt: ["Ebra", "Barakah (NativeWind)"] },
-      { name: "Accessibility", usedAt: ["WinFi"] },
     ],
   },
   {
@@ -224,7 +226,10 @@ export const skillsData: readonly {
         name: "New Architecture (JSI, TurboModules, Fabric)",
         usedAt: ["Barakah"],
       },
-      { name: "React Navigation", usedAt: ["Sonbol"] },
+      {
+        name: "React Navigation",
+        usedAt: ["Barakah", "FinFlx", "Sonbol", "Valoro"],
+      },
       {
         name: "Deep & Universal Linking",
         usedAt: ["Barakah", "FinFlx", "Sonbol", "Valoro"],
@@ -233,11 +238,11 @@ export const skillsData: readonly {
         name: "Firebase Cloud Messaging",
         usedAt: ["Barakah", "FinFlx", "Sonbol", "Valoro"],
       },
-      { name: "Maps", usedAt: ["Sonbol"] },
-      { name: "OTA Updates (CodePush)", usedAt: ["FinFlx"] },
+      { name: "Maps", usedAt: ["Barakah", "Sonbol"] },
+      { name: "OTA Updates (CodePush)", usedAt: ["Barakah", "FinFlx"] },
       {
         name: "App Store & Google Play Releases",
-        usedAt: ["FinFlx", "Sonbol"],
+        usedAt: ["Barakah", "FinFlx", "Sonbol", "Valoro"],
       },
     ],
   },
@@ -278,15 +283,15 @@ export const skillsData: readonly {
   {
     group: "Infrastructure",
     skills: [
-      { name: "Docker", usedAt: ["Ebra"] },
+      { name: "Docker", usedAt: ["Ebra", "FinFlx"] },
       { name: "Kubernetes", usedAt: ["Ebra"] },
       { name: "AWS", usedAt: ["Ebra"] },
       { name: "GCP", usedAt: ["Ebra"] },
       { name: "CI/CD", usedAt: ["Ebra", "Barakah", "FinFlx"] },
       { name: "Automated Testing", usedAt: ["FinFlx"] },
       { name: "Git", usedAt: everyCompany },
-      { name: "Sentry", usedAt: ["Barakah"] },
-      { name: "Mixpanel", usedAt: ["Barakah"] },
+      { name: "Sentry", usedAt: ["Barakah", "FinFlx"] },
+      { name: "Mixpanel", usedAt: ["Barakah", "FinFlx"] },
     ],
   },
 ];
