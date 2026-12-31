@@ -1,14 +1,34 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import SectionHeading from "./section-heading";
+import SkillChip from "./skill-chip";
 import { skillsData } from "@/lib/data";
 import { useSectionInView } from "@/lib/hooks";
 import { motion } from "framer-motion";
-import { denseStaggerContainer, staggerItem } from "@/lib/animations";
+import { denseStaggerContainer } from "@/lib/animations";
 
 export default function Skills() {
   const { ref } = useSectionInView("Skills");
+  // Held here so only one tooltip is open at a time.
+  const [openSkill, setOpenSkill] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!openSkill) return;
+    const close = () => setOpenSkill(null);
+    const onPointerDown = (e: PointerEvent) => {
+      if (!(e.target as Element).closest("#skills li")) close();
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") close();
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [openSkill]);
 
   return (
     <section id="skills" ref={ref} className="scroll-mt-20 sm:scroll-mt-28">
@@ -25,13 +45,17 @@ export default function Skills() {
               viewport={{ once: true }}
             >
               {skills.map((skill) => (
-                <motion.li
-                  className="rounded-md border border-line bg-surface px-3 py-1.5 text-[0.9375rem] sm:px-3.5 sm:py-2 sm:text-base"
-                  key={skill}
-                  variants={staggerItem}
-                >
-                  {skill}
-                </motion.li>
+                <SkillChip
+                  key={skill.name}
+                  skill={skill}
+                  open={openSkill === skill.name}
+                  onOpen={() => setOpenSkill(skill.name)}
+                  onClose={() =>
+                    setOpenSkill((current) =>
+                      current === skill.name ? null : current
+                    )
+                  }
+                />
               ))}
             </motion.ul>
           </div>
