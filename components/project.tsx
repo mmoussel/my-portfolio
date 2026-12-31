@@ -15,7 +15,7 @@ export default function Project({
 }: ProjectProps) {
   return (
     <motion.article
-      className="group grid items-center gap-6 md:grid-cols-12 md:gap-12"
+      className="group grid items-center gap-5 md:grid-cols-12 md:gap-12"
       variants={fadeInUp}
       initial="initial"
       whileInView="animate"
@@ -32,9 +32,9 @@ export default function Project({
       </div>
 
       <div className="md:col-span-5">
-        <h3 className="text-3xl font-bold tracking-tight">{title}</h3>
-        <p className="mt-3 text-lg leading-relaxed">{description}</p>
-        <p className="mt-4 leading-relaxed text-muted">{tags.join(", ")}</p>
+        <h3 className="text-2xl sm:text-3xl font-bold tracking-tight">{title}</h3>
+        <p className="mt-2 text-lg sm:mt-3 leading-relaxed">{description}</p>
+        <p className="mt-3 leading-relaxed text-muted">{tags.join(", ")}</p>
       </div>
     </motion.article>
   );

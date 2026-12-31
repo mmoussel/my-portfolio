@@ -21,6 +21,10 @@ const themeScript = `try{if(localStorage.getItem("theme")==="dark")document.docu
 export const metadata = {
   title: "Mustafa | Personal Portfolio",
   description: "Mustafa is a senior full-stack engineer building fintech and e-commerce products across web, mobile and backend.",
+  // "cover" is what gives env(safe-area-inset-*) real values.
+  viewport: { width: "device-width", initialScale: 1, viewportFit: "cover" },
+  // Matches the header. The theme context updates it when dark is on.
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({

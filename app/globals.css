@@ -39,6 +39,55 @@
   }
 }
 
+@layer components {
+  /* Anything pressed rather than read. Each user has its own :active style,
+     which replaces the browser's tap flash. */
+  .control {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  /* Grows a text link's tap area without moving the text around it. */
+  .tap-area {
+    position: relative;
+  }
+
+  .tap-area::after {
+    content: "";
+    position: absolute;
+    inset: -0.65rem -0.5rem;
+  }
+
+  /* Side padding that also clears the notch in landscape. */
+  .page-gutter {
+    padding-left: max(1.25rem, env(safe-area-inset-left));
+    padding-right: max(1.25rem, env(safe-area-inset-right));
+  }
+
+  /* One swipeable row on phones; the cut-off label shows there is more. */
+  .nav-strip {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 0.5rem, #000 calc(100% - 2rem), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 0.5rem, #000 calc(100% - 2rem), transparent);
+  }
+
+  .nav-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  @media (min-width: 640px) {
+    .nav-strip {
+      overflow: visible;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+  }
+}
+
 /* Out of flow, so it never changes where the text wraps. */
 .type-caret {
   position: relative;

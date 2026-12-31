@@ -224,12 +224,19 @@ export function createBackgroundScene({
   let width = 0;
   let height = 0;
   let stage = { x: 0, y: 0, w: 1, h: 1 };
+  let stacked = false;
   let stops: { top: number; x: number; r: number }[] = [];
 
   function measure() {
-    width = document.documentElement.clientWidth;
-    height = window.innerHeight;
-    renderer.setSize(width, height, false);
+    // The canvas keeps its CSS height while a phone's URL bar slides away;
+    // window.innerHeight does not, and would stretch the picture.
+    const nextWidth = canvas.clientWidth;
+    const nextHeight = canvas.clientHeight;
+    if (nextWidth !== width || nextHeight !== height) {
+      width = nextWidth;
+      height = nextHeight;
+      renderer.setSize(width, height, false);
+    }
     camera.aspect = width / height;
     camera.position.z = height / 2 / Math.tan((FOV * Math.PI) / 360);
     camera.updateProjectionMatrix();
@@ -245,6 +252,8 @@ export function createBackgroundScene({
         w: stageRect.width,
         h: stageRect.height,
       };
+      // Stacked under the text, the stage has another section right below it.
+      stacked = stageRect.width > width * 0.6;
     }
 
     // The ball needs clear page margins to roll in. Without them it stays in
@@ -329,7 +338,8 @@ export function createBackgroundScene({
     const time = reducedMotion ? 0 : now / 1000;
     const scrollY = window.scrollY;
     const hero = scrollY / height;
-    const spread = reducedMotion ? 0 : clamp01(hero);
+    // Spreading out needs empty space beside the stage.
+    const spread = reducedMotion || stacked ? 0 : clamp01(hero);
 
     tilt.x += (pointer.x - tilt.x) * 0.05;
     tilt.y += (pointer.y - tilt.y) * 0.05;
@@ -376,7 +386,10 @@ export function createBackgroundScene({
     frame = 0;
     if (disposed) return;
     render(now);
-    if (!reducedMotion) requestFrame();
+    // Without a rolling ball there is nothing to draw past the hero. The scroll
+    // listener starts the loop again on the way back.
+    const done = !stops.length && window.scrollY > stage.y + stage.h;
+    if (!reducedMotion && !done) requestFrame();
   }
   function requestFrame() {
     if (!frame && !disposed && !document.hidden) {

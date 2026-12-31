@@ -10,9 +10,9 @@ export default function Projects() {
   const { ref } = useSectionInView("Projects");
 
   return (
-    <section ref={ref} id="projects" className="scroll-mt-28">
+    <section ref={ref} id="projects" className="scroll-mt-20 sm:scroll-mt-28">
       <SectionHeading>My projects</SectionHeading>
-      <div className="flex flex-col gap-16 sm:gap-24">
+      <div className="flex flex-col gap-14 sm:gap-24">
         {projectsData.map((project) => (
           <Project key={project.title} {...project} />
         ))}

@@ -2,7 +2,7 @@ import React from "react";
 
 export default function Footer() {
   return (
-    <footer className="mx-auto w-full max-w-5xl px-5 pb-10 pr-20 text-muted lg:px-0">
+    <footer className="mx-auto w-full max-w-5xl page-gutter pb-[calc(2.5rem+env(safe-area-inset-bottom))] text-muted sm:pr-20 lg:px-0">
       <small className="mb-2 block text-xs">
         &copy; 2026 Mustafa. All rights reserved.
       </small>
