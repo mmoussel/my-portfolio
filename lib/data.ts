@@ -116,6 +116,7 @@ export const experiencesData = [
 export const projectsData = [
   {
     title: "Ebra",
+    type: "Fintech",
     description:
       "AI-driven debt collection platform offering discounted settlements and instalments.",
     tags: [
@@ -130,6 +131,7 @@ export const projectsData = [
   },
   {
     title: "Barakah",
+    type: "Food Tech",
     description:
       "Food-rescue app selling surplus meals from 5,000+ restaurants and cafés at up to 70% off.",
     tags: ["React Native", "Expo", "Mixpanel", "Sentry"],
@@ -137,6 +139,7 @@ export const projectsData = [
   },
   {
     title: "FinFlx",
+    type: "Fintech",
     description:
       "Gratuity management for UAE companies, with a mobile app for employee savings and investments.",
     tags: [
@@ -153,8 +156,9 @@ export const projectsData = [
   },
   {
     title: "Sonbol",
+    type: "E-commerce",
     description:
-      "Fashion e-commerce app with 50K+ downloads that helped lift mobile sales by 35%.",
+      "Fashion shopping app for women and children in Saudi Arabia, with 50K+ downloads.",
     tags: [
       "React Native",
       "TypeScript",
@@ -170,6 +174,7 @@ export const projectsData = [
   },
   {
     title: "WinFi",
+    type: "Networking",
     description: "WiFi management platform",
     tags: ["React", "TypeScript", "React Router Dom", "MUI", "React Query"],
     imageUrl: winfi,

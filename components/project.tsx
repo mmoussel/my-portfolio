@@ -9,6 +9,7 @@ type ProjectProps = (typeof projectsData)[number];
 
 export default function Project({
   title,
+  type,
   description,
   tags,
   imageUrl,
@@ -32,7 +33,12 @@ export default function Project({
       </div>
 
       <div className="md:col-span-5">
-        <h3 className="text-2xl sm:text-3xl font-bold tracking-tight">{title}</h3>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <h3 className="text-2xl sm:text-3xl font-bold tracking-tight">{title}</h3>
+          <span className="rounded-full border border-line bg-surface px-3 py-1 text-sm font-medium text-muted">
+            {type}
+          </span>
+        </div>
         <p className="mt-2 text-lg sm:mt-3 leading-relaxed">{description}</p>
         <p className="mt-3 leading-relaxed text-muted">{tags.join(", ")}</p>
       </div>

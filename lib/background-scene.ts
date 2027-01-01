@@ -11,13 +11,6 @@ type Options = {
 // One world unit is one CSS pixel at z = 0, so DOM positions map straight in.
 // The narrow lens keeps the ball round near the screen edges.
 const FOV = 20;
-const BALL_SIDES: Record<string, "left" | "right"> = {
-  about: "right",
-  projects: "left",
-  skills: "right",
-  experience: "left",
-  contact: "right",
-};
 
 // Placement inside the hero stage, as fractions of the stage width. Same order
 // as projectsData: the current job sits in front.
@@ -29,9 +22,11 @@ const LAYOUT = [
   { x: -0.22, y: -0.36, z: -0.2, w: 0.52 },
 ];
 
+// The ball sits among the screens, in the same units. r is its radius.
+const BALL = { x: 0.445, y: -0.035, z: 0.046, r: 0.085 };
+
 const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
-const smooth = (t: number) => t * t * (3 - 2 * t);
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 4);
 
 function roundedRect(w: number, h: number, r: number) {
@@ -218,14 +213,13 @@ export function createBackgroundScene({
   );
   ball.castShadow = true;
   ball.rotation.set(0.4, 0.5, 0.2);
-  scene.add(ball);
+  stageGroup.add(ball);
 
   // --- Page measurements ---
   let width = 0;
   let height = 0;
   let stage = { x: 0, y: 0, w: 1, h: 1 };
   let stacked = false;
-  let stops: { top: number; x: number; r: number }[] = [];
 
   function measure() {
     // The canvas keeps its CSS height while a phone's URL bar slides away;
@@ -256,25 +250,6 @@ export function createBackgroundScene({
       stacked = stageRect.width > width * 0.6;
     }
 
-    // The ball needs clear page margins to roll in. Without them it stays in
-    // the hero instead of running behind text, as it does with reduced motion.
-    const main = document.querySelector("[data-column]");
-    const gutter = main ? main.getBoundingClientRect().left : 0;
-    stops = [];
-    if (gutter >= 90 && !reducedMotion) {
-      const r = Math.min(58, gutter * 0.32);
-      for (const [id, side] of Object.entries(BALL_SIDES)) {
-        const rect = document.getElementById(id)?.getBoundingClientRect();
-        if (!rect) continue;
-        const x = width / 2 - gutter / 2;
-        stops.push({
-          top: rect.top + scrollY,
-          x: side === "right" ? x : -x,
-          r,
-        });
-      }
-    }
-
     const reach = Math.max(stage.w, 400);
     const cam = sun.shadow.camera;
     cam.left = cam.bottom = -reach;
@@ -288,51 +263,6 @@ export function createBackgroundScene({
   // --- Animation ---
   const pointer = { x: 0, y: 0 };
   const tilt = { x: 0, y: 0 };
-  const lastBall = { x: NaN, scroll: 0 };
-  const roll = new THREE.Quaternion();
-  const axisX = new THREE.Vector3(1, 0, 0);
-  const axisZ = new THREE.Vector3(0, 0, 1);
-
-  function placeBall(scrollY: number, hero: number, time: number) {
-    const home = {
-      x: stage.x + stage.w * 0.4,
-      y: height / 2 - (stage.y - scrollY + stage.h * 0.04),
-      r: stage.w * 0.085,
-    };
-    let { x, y, r } = home;
-
-    if (stops.length) {
-      // Cross to the next side while the section boundary passes mid-screen.
-      const mid = scrollY + height * 0.5;
-      const lane = -height * 0.12;
-      const span = height * 0.3;
-      let target = { x: stops[0].x, r: stops[0].r };
-      for (let i = 1; i < stops.length; i++) {
-        const t = smooth(clamp01((mid - stops[i].top + span) / (span * 1.4)));
-        target = {
-          x: lerp(target.x, stops[i].x, t),
-          r: lerp(target.r, stops[i].r, t),
-        };
-      }
-      const leave = smooth(clamp01(hero * 1.25));
-      x = lerp(home.x, target.x, leave);
-      r = lerp(home.r, target.r, leave);
-      y = lerp(home.y, lane, leave);
-    }
-    if (!reducedMotion) y += Math.sin(time * 1.1) * r * 0.08;
-
-    ball.position.set(x, y, stage.w * 0.2 * (1 - clamp01(hero)));
-    ball.scale.setScalar(r);
-
-    if (!reducedMotion && !Number.isNaN(lastBall.x)) {
-      roll.setFromAxisAngle(axisZ, -(x - lastBall.x) / r);
-      ball.quaternion.premultiply(roll);
-      roll.setFromAxisAngle(axisX, ((scrollY - lastBall.scroll) / r) * 0.35);
-      ball.quaternion.premultiply(roll);
-    }
-    lastBall.x = x;
-    lastBall.scroll = scrollY;
-  }
 
   function render(now: number) {
     const time = reducedMotion ? 0 : now / 1000;
@@ -352,12 +282,12 @@ export function createBackgroundScene({
       0.035
     );
 
+    const open = 1 + spread * 0.7;
     items.forEach(({ object, x, y, z, w }, i) => {
       const enter = reducedMotion
         ? 1
         : easeOut(clamp01((now - loadedAt - i * 110) / 1300));
       const drift = time * 0.55 + i * 1.7;
-      const open = 1 + spread * 0.7;
       object.position.set(
         x * stage.w * open,
         y * stage.h * open + Math.sin(drift) * stage.w * 0.012 * enter,
@@ -371,7 +301,13 @@ export function createBackgroundScene({
       object.scale.setScalar(w * stage.w * Math.max(enter, 0.001));
     });
 
-    placeBall(scrollY, hero, time);
+    const bob = Math.sin(time * 1.1) * BALL.r * 0.08;
+    ball.position.set(
+      BALL.x * stage.w * open,
+      (BALL.y * open + bob) * stage.h,
+      BALL.z * stage.w * open
+    );
+    ball.scale.setScalar(BALL.r * stage.w);
 
     const focusY = stageGroup.position.y;
     sun.position.set(stage.x - stage.w * 0.5, focusY + stage.w, stage.w * 1.5);
@@ -386,9 +322,9 @@ export function createBackgroundScene({
     frame = 0;
     if (disposed) return;
     render(now);
-    // Without a rolling ball there is nothing to draw past the hero. The scroll
-    // listener starts the loop again on the way back.
-    const done = !stops.length && window.scrollY > stage.y + stage.h;
+    // There is nothing to draw past the hero. The scroll listener starts the
+    // loop again on the way back.
+    const done = window.scrollY > stage.y + stage.h;
     if (!reducedMotion && !done) requestFrame();
   }
   function requestFrame() {
@@ -406,7 +342,7 @@ export function createBackgroundScene({
     measure();
     requestFrame();
   };
-  // Section positions also move when fonts and images load.
+  // The stage also moves when fonts and images load.
   const observer = new ResizeObserver(onResize);
 
   measure();
