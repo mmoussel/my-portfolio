@@ -6,6 +6,7 @@ import { links } from "@/lib/data";
 import Link from "next/link";
 import clsx from "clsx";
 import { useActiveSectionContext } from "@/context/active-section-context";
+import { useDictionary } from "@/context/dictionary-context";
 import {
   baseTransition,
   staggerContainer,
@@ -15,6 +16,7 @@ import {
 export default function Header() {
   const { activeSection, setActiveSection, setTimeOfLastClick } =
     useActiveSectionContext();
+  const { nav } = useDictionary();
   const listRef = useRef<HTMLUListElement>(null);
 
   // On phones the links scroll sideways, so keep the active one in view.
@@ -42,13 +44,13 @@ export default function Header() {
           or the row scrolls. */}
       <motion.nav
         layoutRoot
-        aria-label="Main"
-        className="fixed left-0 right-14 top-[env(safe-area-inset-top)] flex h-14 sm:left-1/2 sm:right-auto sm:top-[1.7rem] sm:h-[initial] sm:-translate-x-1/2"
+        aria-label={nav.label}
+        className="fixed start-0 end-[6.5rem] top-[env(safe-area-inset-top)] flex h-14 sm:left-1/2 sm:right-auto sm:top-[1.7rem] sm:h-[initial] sm:-translate-x-1/2"
       >
         <motion.ul
           ref={listRef}
           layoutScroll
-          className="nav-strip relative flex w-full items-center pl-2 pr-8 text-[0.9rem] font-medium text-muted sm:w-[initial] sm:gap-5 sm:px-0"
+          className="nav-strip relative flex w-full items-center ps-2 pe-8 text-[0.9rem] font-medium text-muted sm:w-[initial] sm:gap-5 sm:px-0"
           variants={staggerContainer}
           initial="initial"
           animate="animate"
@@ -74,7 +76,7 @@ export default function Header() {
                   setTimeOfLastClick(Date.now());
                 }}
               >
-                {link.name}
+                {nav.sections[link.name]}
 
                 {link.name === activeSection && (
                   <motion.span

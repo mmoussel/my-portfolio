@@ -6,6 +6,8 @@ module.exports = {
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
+    // Some translated text carries its own classes.
+    "./lib/i18n/**/*.ts",
   ],
   future: {
     hoverOnlyWhenSupported: true,

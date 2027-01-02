@@ -27,10 +27,20 @@
 }
 
 @layer base {
+  /* --font-arabic is only set on the Arabic page. */
+  body {
+    font-family: var(--font-text), var(--font-arabic, sans-serif), sans-serif;
+  }
+
+  /* Letter spacing breaks the joins between Arabic letters. */
+  :lang(ar) {
+    letter-spacing: 0 !important;
+  }
+
   h1,
   h2,
   h3 {
-    font-family: var(--font-display), sans-serif;
+    font-family: var(--font-display), var(--font-arabic, sans-serif), sans-serif;
     text-wrap: balance;
   }
 
@@ -75,12 +85,18 @@
     mask-image: linear-gradient(to right, transparent, #000 0.5rem, #000 calc(100% - 2rem), transparent);
   }
 
+  [dir="rtl"] .nav-strip {
+    -webkit-mask-image: linear-gradient(to left, transparent, #000 0.5rem, #000 calc(100% - 2rem), transparent);
+    mask-image: linear-gradient(to left, transparent, #000 0.5rem, #000 calc(100% - 2rem), transparent);
+  }
+
   .nav-strip::-webkit-scrollbar {
     display: none;
   }
 
   @media (min-width: 640px) {
-    .nav-strip {
+    .nav-strip,
+    [dir="rtl"] .nav-strip {
       overflow: visible;
       -webkit-mask-image: none;
       mask-image: none;
@@ -96,7 +112,7 @@
 .type-caret::after {
   content: "";
   position: absolute;
-  left: 0.06em;
+  inset-inline-start: 0.06em;
   bottom: -0.08em;
   width: max(2px, 0.07em);
   height: 1em;

@@ -32,7 +32,7 @@ export default function ThemeContextProvider({
     }
   };
 
-  // The script in app/layout.tsx has already applied a saved dark theme.
+  // The script in components/site-shell.tsx has already applied a saved dark theme.
   useEffect(() => {
     if (document.documentElement.classList.contains("dark")) {
       setTheme("dark");

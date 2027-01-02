@@ -1,10 +1,12 @@
 import React from "react";
 import clsx from "clsx";
+import { useDictionary } from "@/context/dictionary-context";
 import { FaPaperPlane } from "react-icons/fa";
 import { experimental_useFormStatus as useFormStatus } from "react-dom";
 
 export default function SubmitBtn() {
   const { pending } = useFormStatus();
+  const { contact } = useDictionary();
 
   return (
     <button
@@ -18,8 +20,8 @@ export default function SubmitBtn() {
           pending ? "opacity-0 motion-safe:scale-95" : "opacity-100"
         )}
       >
-        Send message{" "}
-        <FaPaperPlane className="text-xs opacity-70 transition-transform motion-safe:group-hover:translate-x-1 motion-safe:group-hover:-translate-y-1" />
+        {contact.send}{" "}
+        <FaPaperPlane className="text-xs opacity-70 transition-transform motion-safe:group-hover:translate-x-1 motion-safe:group-hover:-translate-y-1 rtl:-scale-x-100 rtl:motion-safe:group-hover:-translate-x-1" />
       </span>
 
       <span
