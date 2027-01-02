@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useInView } from "framer-motion";
+import { useDictionary } from "@/context/dictionary-context";
 
 export type TypeSegment = string | { text: string; className?: string };
 
@@ -16,12 +17,15 @@ type TypewriterProps = {
 // Types its text out the first time it scrolls into view. The full text is laid
 // out from the start, with the untyped part transparent, so nothing around it
 // moves and screen readers get all of it. "\n" in a segment is a line break.
+// Arabic letters change shape when split from their neighbours, so right-to-left
+// text appears a word at a time.
 export default function Typewriter({
   segments,
   speed = 30,
   delay = 0,
 }: TypewriterProps) {
   const ref = useRef<HTMLSpanElement>(null);
+  const { dir } = useDictionary();
   const inView = useInView(ref, { once: true, margin: "0px 0px -20% 0px" });
   const [count, setCount] = useState(0);
 
@@ -65,7 +69,12 @@ export default function Typewriter({
   return (
     <span ref={ref} className="whitespace-pre-line">
       {parts.map(({ chars, className, start }, i) => {
-        const typed = Math.min(chars.length, Math.max(0, count - start));
+        let typed = Math.min(chars.length, Math.max(0, count - start));
+        if (dir === "rtl") {
+          while (typed > 0 && typed < chars.length && !/\s/.test(chars[typed - 1])) {
+            typed--;
+          }
+        }
         const hasCaret =
           typing && count > start && count <= start + chars.length;
 

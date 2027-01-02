@@ -5,6 +5,7 @@ import { flushSync } from "react-dom";
 import { motion } from "framer-motion";
 import clsx from "clsx";
 import SectionHeading from "./section-heading";
+import { useDictionary } from "@/context/dictionary-context";
 import { useSectionInView } from "@/lib/hooks";
 import { contactInfo } from "@/lib/data";
 import { sendEmail } from "@/actions/sendEmail";
@@ -25,6 +26,7 @@ const valueClass =
 
 export default function Contact() {
   const { ref } = useSectionInView("Contact", 0.5);
+  const { contact } = useDictionary();
   const formRef = useRef<HTMLFormElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -43,12 +45,12 @@ export default function Contact() {
       const { error } = await sendEmail(formData);
 
       if (error) {
-        toast.error(error);
+        toast.error(contact.errors[error]);
         return;
       }
     } catch {
       // The request never got an answer, for example when offline.
-      toast.error("Your message wasn't sent. Check your connection and try again.");
+      toast.error(contact.offline);
       return;
     }
 
@@ -66,50 +68,50 @@ export default function Contact() {
 
   return (
     <section id="contact" ref={ref} className="scroll-mt-20 sm:scroll-mt-28">
-      <SectionHeading>Contact me</SectionHeading>
+      <SectionHeading>{contact.heading}</SectionHeading>
 
       <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
         <div>
           <p className="text-lg leading-relaxed">
-            Call me, email me, or send a message with the form.
+            {contact.lead}
           </p>
 
           <dl className="mt-8 space-y-8">
             <div>
-              <dt className="text-muted">Phone</dt>
+              <dt className="text-muted">{contact.phone}</dt>
               <dd>
-                <p className={valueClass}>{contactInfo.phoneDisplay}</p>
+                <p className={valueClass}><bdi dir="ltr">{contactInfo.phoneDisplay}</bdi></p>
                 <div className="mt-4 flex gap-2">
                   <a
                     href={`tel:${contactInfo.phone}`}
                     className={`${actionClass} bg-accent text-on-accent hover:bg-accent-strong`}
                   >
                     <HiPhone aria-hidden="true" className="text-xl" />
-                    Call me
+                    {contact.callMe}
                   </a>
                   <CopyButton
                     value={contactInfo.phone}
-                    label="Copy phone number"
+                    label={contact.copyPhone}
                   />
                 </div>
               </dd>
             </div>
 
             <div>
-              <dt className="text-muted">Email</dt>
+              <dt className="text-muted">{contact.email}</dt>
               <dd>
-                <p className={valueClass}>{contactInfo.email}</p>
+                <p className={valueClass}><bdi dir="ltr">{contactInfo.email}</bdi></p>
                 <div className="mt-4 flex gap-2">
                   <a
                     href={`mailto:${contactInfo.email}`}
                     className={`${actionClass} border border-line bg-surface hover:border-muted`}
                   >
                     <HiMail aria-hidden="true" className="text-xl" />
-                    Email me
+                    {contact.emailMe}
                   </a>
                   <CopyButton
                     value={contactInfo.email}
-                    label="Copy email address"
+                    label={contact.copyEmail}
                   />
                 </div>
               </dd>
@@ -125,12 +127,13 @@ export default function Contact() {
             action={submit}
           >
             <label>
-              Your email
+              {contact.yourEmail}
               <input
                 ref={emailRef}
                 className={fieldClass}
                 name="senderEmail"
                 type="email"
+                dir="ltr"
                 autoComplete="email"
                 autoCapitalize="none"
                 enterKeyHint="next"
@@ -139,10 +142,11 @@ export default function Contact() {
               />
             </label>
             <label>
-              Your message
+              {contact.yourMessage}
               <textarea
                 className={`${fieldClass} h-40 resize-y sm:h-52`}
                 name="message"
+                dir="auto"
                 required
                 maxLength={5000}
               />
@@ -168,17 +172,17 @@ export default function Contact() {
                 tabIndex={-1}
                 className="mt-6 text-2xl font-bold tracking-tight focus-visible:ring-0 focus-visible:ring-offset-0"
               >
-                Email sent successfully
+                {contact.sentTitle}
               </h3>
               <p className="mt-2 max-w-[24rem] leading-relaxed text-muted">
-                Thank you for your message. I&apos;ll get back to you soon.
+                {contact.sentBody}
               </p>
               <button
                 type="button"
                 onClick={sendAnother}
                 className={`${actionClass} mt-8 !flex-none border border-line bg-surface hover:border-muted`}
               >
-                Send another email
+                {contact.sendAnother}
               </button>
             </motion.div>
           )}

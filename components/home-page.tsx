@@ -5,7 +5,7 @@ import Intro from "@/components/intro";
 import Projects from "@/components/projects";
 import Skills from "@/components/skills";
 
-export default function Home() {
+export default function HomePage() {
   return (
     <main className="page-gutter">
       <div className="mx-auto flex max-w-5xl flex-col gap-24 pb-24 sm:gap-40 sm:pb-40">

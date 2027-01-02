@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import clsx from "clsx";
+import { useDictionary } from "@/context/dictionary-context";
 import toast from "react-hot-toast";
 import { HiCheck, HiOutlineClipboard } from "react-icons/hi";
 
@@ -18,6 +19,7 @@ const iconClass = (visible: boolean) =>
 
 export default function CopyButton({ value, label }: CopyButtonProps) {
   const [copied, setCopied] = useState(false);
+  const { contact } = useDictionary();
   const timer = useRef<number>();
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
@@ -26,7 +28,7 @@ export default function CopyButton({ value, label }: CopyButtonProps) {
     try {
       await navigator.clipboard.writeText(value);
     } catch {
-      toast.error(`Couldn't copy. Please copy it by hand: ${value}`);
+      toast.error(`${contact.copyFailed} ${value}`);
       return;
     }
     setCopied(true);
@@ -46,7 +48,7 @@ export default function CopyButton({ value, label }: CopyButtonProps) {
         <HiCheck className={clsx(iconClass(copied), "text-accent")} />
       </button>
       <span role="status" className="sr-only">
-        {copied ? "Copied" : ""}
+        {copied ? contact.copied : ""}
       </span>
     </>
   );

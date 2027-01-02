@@ -9,21 +9,12 @@ import { HiDownload } from "react-icons/hi";
 import { FaGithubSquare } from "react-icons/fa";
 import { useSectionInView } from "@/lib/hooks";
 import { useActiveSectionContext } from "@/context/active-section-context";
+import { useDictionary } from "@/context/dictionary-context";
 import { fadeInScale, springPop, fadeInUp, introContainer } from "@/lib/animations";
 import avatar from "@/public/avatar.png";
 import avatarOnDark from "@/public/avatar-on-dark.png";
-import Typewriter, { type TypeSegment } from "./typewriter";
-
-const headline: TypeSegment[] = [
-  "Hello, I'm Mustafa.\nI'm a Senior ",
-  { text: "Full-Stack", className: "whitespace-nowrap" },
-  " Engineer\n",
-  {
-    text: "I enjoy building sites & apps",
-    className:
-      "mt-5 block text-xl font-medium leading-normal tracking-normal sm:text-2xl",
-  },
-];
+import { profileLinks } from "@/lib/site";
+import Typewriter from "./typewriter";
 
 const pressable =
   "control motion-safe:active:scale-[0.97] motion-reduce:active:opacity-80 transition duration-[160ms] ease-out-quint";
@@ -31,6 +22,7 @@ const secondary = `${pressable} flex h-14 items-center justify-center rounded-fu
 
 export default function Intro() {
   const { ref } = useSectionInView("Home");
+  const { intro } = useDictionary();
   const { setActiveSection, setTimeOfLastClick } = useActiveSectionContext();
 
   return (
@@ -47,32 +39,32 @@ export default function Intro() {
           <motion.div variants={fadeInScale}>
             <Image
               src={avatar}
-              alt="Mustafa portrait"
+              alt={intro.portraitAlt}
               width="208"
               height="208"
               priority={true}
-              className="-ml-1 h-[6.5rem] w-[6.5rem] dark:hidden"
+              className="-ms-1 h-[6.5rem] w-[6.5rem] dark:hidden"
             />
             <Image
               src={avatarOnDark}
-              alt="Mustafa portrait"
+              alt={intro.portraitAlt}
               width="208"
               height="208"
               priority={true}
-              className="-ml-1 hidden h-[6.5rem] w-[6.5rem] dark:block"
+              className="-ms-1 hidden h-[6.5rem] w-[6.5rem] dark:block"
             />
           </motion.div>
 
           <motion.span
-            className="absolute -right-2 bottom-0 text-4xl"
+            className="absolute -end-2 bottom-0 text-4xl"
             variants={springPop}
           >
             👋
           </motion.span>
         </div>
 
-        <h1 className="mt-6 text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-[3.25rem] sm:leading-[1.05]">
-          <Typewriter segments={headline} speed={30} delay={0.3} />
+        <h1 className="mt-6 text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-[3.25rem] sm:leading-[1.05] rtl:leading-[1.35] rtl:sm:leading-[1.3]">
+          <Typewriter segments={intro.headline} speed={30} delay={0.3} />
         </h1>
 
         <motion.div
@@ -87,8 +79,8 @@ export default function Intro() {
               setTimeOfLastClick(Date.now());
             }}
           >
-            Contact me here{" "}
-            <BsArrowRight className="transition motion-safe:group-hover:translate-x-1" />
+            {intro.contact}{" "}
+            <BsArrowRight className="transition motion-safe:group-hover:translate-x-1 rtl:-scale-x-100 rtl:motion-safe:group-hover:-translate-x-1" />
           </Link>
 
           <a
@@ -96,29 +88,32 @@ export default function Intro() {
             href="/Mustafa-Elmoussel.pdf"
             download
           >
-            Download CV{" "}
+            {intro.downloadCv}{" "}
             <HiDownload className="transition motion-safe:group-hover:translate-y-1" />
           </a>
 
-          <a
-            className={`${secondary} w-14`}
-            href="https://www.linkedin.com/in/mmoussel/"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="LinkedIn"
-          >
-            <BsLinkedin />
-          </a>
+          {/* Kept together, so neither wraps onto a line of its own. */}
+          <div className="flex gap-2 sm:gap-3">
+            <a
+              className={`${secondary} w-14`}
+              href={profileLinks.linkedin}
+              target="_blank"
+              rel="me noreferrer"
+              aria-label="LinkedIn"
+            >
+              <BsLinkedin />
+            </a>
 
-          <a
-            className={`${secondary} w-14 text-[1.35rem]`}
-            href="https://github.com/mmoussel"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="GitHub"
-          >
-            <FaGithubSquare />
-          </a>
+            <a
+              className={`${secondary} w-14 text-[1.35rem]`}
+              href={profileLinks.github}
+              target="_blank"
+              rel="me noreferrer"
+              aria-label="GitHub"
+            >
+              <FaGithubSquare />
+            </a>
+          </div>
         </motion.div>
       </div>
 

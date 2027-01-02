@@ -2,11 +2,13 @@
 
 import React, { RefObject, useId, useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import type { Skill, SkillSource } from "@/lib/data";
+import type { Company, Skill, SkillSource } from "@/lib/data";
+import { useDictionary } from "@/context/dictionary-context";
 import { staggerItem } from "@/lib/animations";
 
 const surface = "rounded-md border bg-surface";
 const padding = "px-3 py-1.5 sm:px-3.5 sm:py-2";
+// Skill names are English on both pages, so they always read left to right.
 const label = "text-[0.9375rem] sm:text-base";
 
 const VIEWPORT_GUTTER = 12;
@@ -33,7 +35,7 @@ export default function SkillChip({
         className={`${surface} ${padding} ${label} border-line`}
         variants={staggerItem}
       >
-        {skill.name}
+        <bdi>{skill.name}</bdi>
       </motion.li>
     );
   }
@@ -48,14 +50,14 @@ export default function SkillChip({
       <button
         ref={buttonRef}
         type="button"
-        className={`${surface} ${padding} ${label} block cursor-default border-line text-left`}
+        className={`${surface} ${padding} ${label} block cursor-default border-line text-start`}
         aria-describedby={open ? companiesId : undefined}
         // Safari doesn't focus a tapped button, so taps open it through click.
         onClick={onOpen}
         onFocus={onOpen}
         onBlur={onClose}
       >
-        {skill.name}
+        <bdi>{skill.name}</bdi>
       </button>
       <AnimatePresence>
         {open && (
@@ -84,6 +86,14 @@ type ExpandedChipProps = {
 function ExpandedChip({ id, name, usedAt, chipRef }: ExpandedChipProps) {
   const contentRef = useRef<HTMLSpanElement>(null);
   const reduceMotion = useReducedMotion();
+  const { companies, dir, skills: text } = useDictionary();
+  const sourceLabel = (source: SkillSource) => {
+    if (source === "Courses") return text.courses;
+    if (source === "This website") return text.thisWebsite;
+    // Keeps a note after the company, e.g. "Barakah (NativeWind)".
+    const [company] = source.split(" (");
+    return source.replace(company, companies[company as Company]);
+  };
   const [chip] = useState(() => {
     const rect = chipRef.current?.getBoundingClientRect();
     return { width: rect?.width ?? 0, height: rect?.height ?? 0, x: 0 };
@@ -93,20 +103,25 @@ function ExpandedChip({ id, name, usedAt, chipRef }: ExpandedChipProps) {
   useLayoutEffect(() => {
     if (!contentRef.current || !chipRef.current) return;
     const content = contentRef.current.getBoundingClientRect();
-    const { left } = chipRef.current.getBoundingClientRect();
+    const { left, right } = chipRef.current.getBoundingClientRect();
     // The content box sits inside a 1px border on each side.
     const width = content.width + 2;
     const maxRight = document.documentElement.clientWidth - VIEWPORT_GUTTER;
     setSize({
       width,
       height: content.height + 2,
-      x: Math.min(0, maxRight - (left + width)),
+      // It grows away from the chip's starting edge, so only the far side can
+      // leave the screen.
+      x:
+        dir === "rtl"
+          ? Math.max(0, VIEWPORT_GUTTER - (right - width))
+          : Math.min(0, maxRight - (left + width)),
     });
-  }, [chipRef]);
+  }, [chipRef, dir]);
 
   return (
     <motion.span
-      className={`${surface} pointer-events-none absolute left-0 top-0 overflow-hidden border-accent shadow-lg`}
+      className={`${surface} pointer-events-none absolute start-0 top-0 overflow-hidden border-accent shadow-lg`}
       initial={{ ...chip, zIndex: 20 }}
       animate={{ ...size, zIndex: 20 }}
       exit={{ ...chip, zIndex: 10 }}
@@ -127,7 +142,7 @@ function ExpandedChip({ id, name, usedAt, chipRef }: ExpandedChipProps) {
           className={`${label} -mx-3 block px-3 sm:-mx-3.5 sm:px-3.5`}
           style={{ width: chip.width - 2 }}
         >
-          {name}
+          <bdi>{name}</bdi>
         </span>
         <span
           id={id}
@@ -145,7 +160,7 @@ function ExpandedChip({ id, name, usedAt, chipRef }: ExpandedChipProps) {
               }}
             >
               {i > 0 && " · "}
-              {source}
+              <bdi>{sourceLabel(source)}</bdi>
             </motion.span>
           ))}
         </span>
