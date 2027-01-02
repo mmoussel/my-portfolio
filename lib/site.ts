@@ -1,6 +1,6 @@
 // Canonical origin, used by metadata, the sitemap and structured data.
-// Change this one line when the site moves to a custom domain.
-export const siteUrl = "https://mustafa-elmoussel.vercel.app";
+// Change this one line if the site moves to another domain.
+export const siteUrl = "https://mustafa.elmoussel.com";
 
 export const profileLinks = {
   linkedin: "https://www.linkedin.com/in/mmoussel/",
